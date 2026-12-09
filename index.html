@@ -158,6 +158,1227 @@ function uploadSong() {
   alert("Song added to FAIR MUSIC!");
 }
 </script>
+<section id="fair-accounts" class="music-section">
+  <h2>👤 Join FAIR MUSIC</h2>
+  <p>Create your account and become part of FAIR MUSIC.</p>
+
+  <div class="music-card">
+    <h3>🎤 Artist Registration</h3>
+    <input id="fairArtist" type="text" placeholder="Artist full name">
+    <input id="fairArtistEmail" type="email" placeholder="Email address">
+    <input id="fairArtistPassword" type="password" placeholder="Create password">
+    <button onclick="fairRegister('artist')">Register as Artist</button>
+  </div>
+
+  <div class="music-card">
+    <h3>🎧 Listener Registration</h3>
+    <input id="fairListener" type="text" placeholder="Your full name">
+    <input id="fairListenerEmail" type="email" placeholder="Email address">
+    <input id="fairListenerPassword" type="password" placeholder="Create password">
+    <button onclick="fairRegister('listener')">Register as Listener</button>
+  </div>
+
+  <p id="fairRegisterMessage"></p>
+</section>
+
+<script>
+function fairRegister(type) {
+  const artist = type === "artist";
+  const name = document.getElementById(
+    artist ? "fairArtist" : "fairListener"
+  ).value.trim();
+
+  const email = document.getElementById(
+    artist ? "fairArtistEmail" : "fairListenerEmail"
+  ).value.trim();
+
+  const password = document.getElementById(
+    artist ? "fairArtistPassword" : "fairListenerPassword"
+  ).value;
+
+  const message = document.getElementById("fairRegisterMessage");
+
+  if (!name || !email || !password) {
+    message.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  message.textContent =
+    "Welcome " + name + "! " +
+    "Your " + type + " registration
+<section class="music-section" id="account-settings">
+  <h2>⚙️ Account & Security Settings</h2>
+  <p>Manage your FAIR MUSIC account.</p>
+
+  <div class="music-card">
+    <h3>🔐 Login</h3>
+    <input type="email" id="loginEmail" placeholder="Email address">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="fairLogin()">Login</button>
+    <p><a href="#forgot-password" style="color:#20e0a0">Forgot Password?</a></p>
+  </div>
+
+  <div class="music-card">
+    <h3>👤 My Profile</h3>
+    <input type="text" id="profileName" placeholder="Full name">
+    <input type="email" id="profileEmail" placeholder="Email address">
+    <button onclick="saveFairProfile()">Save Profile</button>
+  </div>
+
+  <div class="music-card">
+    <h3>🔑 Change Password</h3>
+    <input type="password" id="oldPassword" placeholder="Current password">
+    <input type="password" id="newPassword" placeholder="New password">
+    <button onclick="changeFairPassword()">Change Password</button>
+  </div>
+
+  <div class="music-card" id="forgot-password">
+    <h3>📩 Forgot Password</h3>
+    <input type="email" id="resetEmail" placeholder="Registered email">
+    <button onclick="fairForgotPassword()">Request Reset</button>
+  </div>
+
+  <div class="music-card">
+    <h3>🚪 Logout</h3>
+    <button onclick="fairLogout()">Logout</button>
+  </div>
+
+  <div class="music-card">
+    <h3>⚠️ Delete Account</h3>
+    <p>Account deletion requires confirmation.</p>
+    <button onclick="fairDeleteAccount()">Request Account Deletion</button>
+  </div>
+
+  <p id="accountMessage"></p>
+</section>
+
+<script>
+function fairMessage(message) {
+  document.getElementById("accountMessage").textContent = message;
+}
+
+function fairLogin() {
+  fairMessage("Login demo only. Secure authentication will be connected to the server.");
+}
+
+function saveFairProfile() {
+  fairMessage("Profile demo. Server storage will be connected later.");
+}
+
+function changeFairPassword() {
+  fairMessage("Password changes require secure server authentication.");
+}
+
+function fairForgotPassword() {
+  fairMessage("Password reset will be sent after email service is connected.");
+}
+
+function fairLogout() {
+  fairMessage("Logout demo. Secure sessions will be added later.");
+}
+
+function fairDeleteAccount() {
+  const confirmDelete = confirm(
+    "Do you want to request deletion of your FAIR MUSIC account?"
+  );
+  if (confirmDelete) {
+    fairMessage("Deletion request demo. Your account has NOT been deleted.");
+  }
+}
+</script>
+ demo is successful.";
+}
+</script>
+<section class="music-section" id="fair-dashboards">
+  <h2>📊 FAIR MUSIC DASHBOARDS</h2>
+
+  <div class="music-card">
+    <h3>🎤 ARTIST DASHBOARD</h3>
+    <p>Welcome to your music career.</p>
+
+    <p>Total Songs: <strong id="artistSongs">0</strong></p>
+    <p>Total Plays: <strong id="artistPlays">0</strong></p>
+    <p>Artist Revenue Share: <strong>30%</strong></p>
+    <p>Estimated Earnings: <strong>KSh 0</strong></p>
+
+    <button onclick="fairMessage('Artist dashboard demo opened.')">
+      View My Music
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>👑 OWNER DASHBOARD</h3>
+    <p>FAIR MUSIC Platform Management</p>
+
+    <p>Total Artists: <strong>0</strong></p>
+    <p>Total Listeners: <strong>0</strong></p>
+    <p>Platform Advertising Revenue: <strong>KSh 0</strong></p>
+    <p>Platform Balance: <strong>KSh 0</strong></p>
+
+    <button onclick="fairOwnerReport()">
+      View Platform Report
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>💳 ARTIST PAYMENTS</h3>
+    <p>Artists will receive their eligible earnings.</p>
+    <p>Starting revenue share: 30%</p>
+    <p>Higher performance may qualify for increased shares.</p>
+
+    <button onclick="fairMessage('Payment system will connect to the secure payment server.')">
+      Payment Information
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>🏦 OWNER WITHDRAWAL</h3>
+    <p>Manage your available platform earnings.</p>
+    <input type="number" id="ownerAmount"
+      placeholder="Enter withdrawal amount">
+    <select id="ownerMethod">
+      <option value="">Select payment method</option>
+      <option value="M-Pesa">M-Pesa</option>
+      <option value="Bank">Bank Transfer</option>
+    </select>
+    <button onclick="fairOwnerWithdrawal()">
+      Request Withdrawal
+    </button>
+  </div>
+</section>
+
+<script>
+function fairOwnerReport() {
+  fairMessage("Owner report demo. Live platform data will connect later.");
+}
+
+function fairOwnerWithdrawal() {
+  const amount = Number(
+    document.getElementById("ownerAmount").value
+  );
+  const method = document.getElementById("ownerMethod").value;
+
+  if (amount <= 0 || !method) {
+    fairMessage("Enter a valid amount and select a payment method.");
+    return;
+  }
+
+  fairMessage(
+    "Withdrawal request demo: KSh " +
+    amount + " via " + method +
+    ". No money has been transferred."
+  );
+}
+</script>
+
+<section class="music-section" id="fair-advertisements">
+  <h2>📢 FAIR MUSIC ADVERTISEMENTS</h2>
+
+  <div class="music-card">
+    <h3>🎧 Sponsored Advertisement</h3>
+    <p>Discover products and services from our sponsors.</p>
+    <div id="fairAdDisplay">
+      <p>Advertisement space available.</p>
+    </div>
+  </div>
+
+  <div class="music-card">
+    <h3>👑 Owner Advertisement Manager</h3>
+    <input type="text" id="fairAdTitle"
+      placeholder="Advertisement title">
+    <input type="text" id="fairAdSponsor"
+      placeholder="Sponsor or company name">
+    <input type="url" id="fairAdLink"
+      placeholder="Advertisement website link">
+
+    <button onclick="publishFairAd()">
+      Add Advertisement
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>📊 Advertisement Statistics</h3>
+    <p>Advertisement views: <strong id="fairAdViews">0</strong></p>
+    <p>Advertisement clicks: <strong id="fairAdClicks">0</strong></p>
+    <p>Advertisement revenue: <strong>KSh 0</strong></p>
+  </div>
+</section>
+
+<script>
+let fairAds = [];
+
+function publishFairAd() {
+  const title = document.getElementById("fairAdTitle").value.trim();
+  const sponsor = document.getElementById("fairAdSponsor").value.trim();
+  const link = document.getElementById("fairAdLink").value.trim();
+
+  if (!title || !sponsor) {
+    fairMessage("Enter advertisement title and sponsor.");
+    return;
+  }
+
+  fairAds.push({title, sponsor, link});
+
+  const display = document.getElementById("fairAdDisplay");
+  display.innerHTML = "";
+
+  fairAds.forEach(ad => {
+    const item = document.createElement("div");
+    item.className = "music-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = ad.title;
+
+    const description = document.createElement("p");
+    description.textContent = "Sponsored by " + ad.sponsor;
+
+    item.appendChild(heading);
+    item.appendChild(description);
+
+    if (ad.link && /^https:\/\//i.test(ad.link)) {
+      const button = document.createElement("button");
+      button.textContent = "Visit Sponsor";
+      button.onclick = () => window.open(ad.link, "_blank", "noopener");
+      item.appendChild(button);
+    }
+
+    display.appendChild(item);
+  });
+
+  fairMessage("Advertisement demo added successfully.");
+}
+</script>
+
+
+<section class="music-section" id="fair-royalties">
+  <h2>💰 FAIR MUSIC ROYALTY SYSTEM</h2>
+
+  <div class="music-card">
+    <h3>🎤 Artist Royalty</h3>
+    <p>Starting Artist Share: <strong>30%</strong></p>
+    <p>Performance bonuses may increase artist share.</p>
+
+    <label>Artist Name</label>
+    <input type="text" id="royaltyArtist" placeholder="Artist name">
+
+    <label>Song Title</label>
+    <input type="text" id="royaltySong" placeholder="Song title">
+
+    <label>Total Song Revenue (KSh)</label>
+    <input type="number" id="royaltyRevenue" placeholder="Enter revenue">
+
+    <label>Artist Share</label>
+    <select id="royaltyPercent">
+      <option value="30">30%</option>
+      <option value="35">35%</option>
+      <option value="40">40%</option>
+      <option value="45">45%</option>
+      <option value="50">50%</option>
+    </select>
+
+    <button onclick="calculateFairRoyalty()">
+      Calculate Earnings
+    </button>
+
+    <p id="royaltyResult"></p>
+  </div>
+
+  <div class="music-card">
+    <h3>👑 FAIR MUSIC Owner Revenue</h3>
+    <p>Platform share: <strong id="ownerRoyalty">KSh 0</strong></p>
+    <p>Artist earnings: <strong id="artistRoyalty">KSh 0</strong></p>
+  </div>
+</section>
+
+<script>
+function calculateFairRoyalty() {
+  const artist = document.getElementById("royaltyArtist").value.trim();
+  const song = document.getElementById("royaltySong").value.trim();
+  const revenue = Number(document.getElementById("royaltyRevenue").value);
+  const percent = Number(document.getElementById("royaltyPercent").value);
+
+  if (!artist || !song || !Number.isFinite(revenue) || revenue <= 0) {
+    fairMessage("Enter valid artist, song and revenue details.");
+    return;
+  }
+
+  const artistAmount = revenue * percent / 100;
+  const ownerAmount = revenue - artistAmount;
+
+  document.getElementById("artistRoyalty").textContent =
+    "KSh " + artistAmount.toFixed(2);
+
+  document.getElementById("ownerRoyalty").textContent =
+    "KSh " + ownerAmount.toFixed(2);
+
+  document.getElementById("royaltyResult").textContent =
+    artist + " — " + song +
+    ": Artist earns KSh " + artistAmount.toFixed(2);
+}
+</script>
+
+<section class="music-section" id="fair-discovery">
+  <h2>🔎 DISCOVER MUSIC</h2>
+
+  <div class="music-card">
+    <h3>Search Songs</h3>
+    <input type="search" id="fairSearch"
+      placeholder="Search artist or song..."
+      oninput="fairSearchSongs()">
+
+    <div id="fairSearchResults">
+      <p>Search for your favourite music.</p>
+    </div>
+  </div>
+
+  <div class="music-card">
+    <h3>❤️ My Favourites</h3>
+    <input type="text" id="favouriteSong"
+      placeholder="Enter song name">
+
+    <button onclick="fairAddFavourite()">
+      Add to Favourites
+    </button>
+
+    <div id="fairFavouriteList"></div>
+  </div>
+
+  <div class="music-card">
+    <h3>🎵 My Playlist</h3>
+    <input type="text" id="playlistName"
+      placeholder="Playlist name">
+
+    <input type="text" id="playlistSong"
+      placeholder="Song title">
+
+    <button onclick="fairAddPlaylist()">
+      Add Song to Playlist
+    </button>
+
+    <div id="fairPlaylistList"></div>
+  </div>
+</section>
+
+<script>
+var fairFavourites = [];
+var fairPlaylists = [];
+
+function fairAddFavourite() {
+  var song = document.getElementById("favouriteSong").value.trim();
+
+  if (!song) {
+    fairMessage("Enter a song name first.");
+    return;
+  }
+
+  fairFavourites.push(song);
+  document.getElementById("fairFavouriteList").innerHTML =
+    fairFavourites.map(function(s) {
+      return "<p>❤️ " + fairEscape(s) + "</p>";
+    }).join("");
+
+  document.getElementById("favouriteSong").value = "";
+}
+
+function fairAddPlaylist() {
+  var name = document.getElementById("playlistName").value.trim();
+  var song = document.getElementById("playlistSong").value.trim();
+
+  if (!name || !song) {
+    fairMessage("Enter playlist name and song title.");
+    return;
+  }
+
+  fairPlaylists.push({name: name, song: song});
+
+  document.getElementById("fairPlaylistList").innerHTML =
+    fairPlaylists.map(function(p) {
+      return "<p>🎵 " + fairEscape(p.name) +
+        " — " + fairEscape(p.song) + "</p>";
+    }).join("");
+
+  document.getElementById("playlistSong").value = "";
+}
+
+function fairSearchSongs() {
+  var query = document.getElementById("fairSearch").value
+    .toLowerCase().trim();
+
+  var results = document.getElementById("fairSearchResults");
+
+  if (!query) {
+    results.textContent = "Search for your favourite music.";
+    return;
+  }
+
+  var matches = fairFavourites.filter(function(song) {
+    return song.toLowerCase().includes(query);
+  });
+
+  results.textContent = matches.length
+    ? matches.join(", ")
+    : "No matching songs in your favourites yet.";
+}
+
+function fairEscape(value) {
+  return String(value).replace(/[&<>"']/g, function(c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"}[c];
+  });
+}
+</script>
+
+
+<section class="music-section" id="fair-community">
+  <h2>🔔 FAIR MUSIC COMMUNITY</h2>
+
+  <div class="music-card">
+    <h3>🔔 Notifications</h3>
+    <div id="fairNotifications">
+      <p>Welcome to FAIR MUSIC!</p>
+    </div>
+    <button onclick="fairClearNotifications()">
+      Clear Notifications
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>❤️ Follow Your Favourite Artist</h3>
+    <input type="text" id="fairFollowArtist"
+      placeholder="Enter artist name">
+    <button onclick="fairFollowArtist()">
+      Follow Artist
+    </button>
+    <div id="fairFollowingList"></div>
+  </div>
+
+  <div class="music-card">
+    <h3>🎤 Artist Followers</h3>
+    <p>Total followers: <strong id="fairFollowerCount">0</strong></p>
+  </div>
+
+  <div class="music-card">
+    <h3>📢 New Music Updates</h3>
+    <input type="text" id="fairUpdateMessage"
+      placeholder="Write a music update">
+    <button onclick="fairPostUpdate()">
+      Post Update
+    </button>
+  </div>
+</section>
+
+<script>
+var fairFollowing = [];
+var fairCommunityNotifications = [];
+
+function fairFollowArtist() {
+  const name = document.getElementById("fairFollowArtist")
+    .value.trim();
+
+  if (!name) {
+    fairMessage("Enter an artist name.");
+    return;
+  }
+
+  if (fairFollowing.includes(name.toLowerCase())) {
+    fairMessage("You already follow this artist.");
+    return;
+  }
+
+  fairFollowing.push(name.toLowerCase());
+
+  document.getElementById("fairFollowingList").innerHTML =
+    fairFollowing.map(function(artist) {
+      return "<p>❤️ " + fairEscape(artist) + "</p>";
+    }).join("");
+
+  document.getElementById("fairFollowerCount").textContent =
+    fairFollowing.length;
+
+  document.getElementById("fairFollowArtist").value = "";
+  fairCommunityNotify("You followed " + name);
+}
+
+function fairCommunityNotify(message) {
+  fairCommunityNotifications.push(message);
+  fairRenderNotifications();
+}
+
+function fairRenderNotifications() {
+  const area = document.getElementById("fairNotifications");
+  area.innerHTML = "";
+
+  fairCommunityNotifications.forEach(function(message) {
+    const p = document.createElement("p");
+    p.textContent = "🔔 " + message;
+    area.appendChild(p);
+  });
+
+  if (fairCommunityNotifications.length === 0) {
+    area.textContent = "No new notifications.";
+  }
+}
+
+function fairClearNotifications() {
+  fairCommunityNotifications = [];
+  fairRenderNotifications();
+}
+
+function fairPostUpdate() {
+  const update = document.getElementById("fairUpdateMessage")
+    .value.trim();
+
+  if (!update) {
+    fairMessage("Write an update first.");
+    return;
+  }
+
+  fairCommunityNotify("New music update: " + update);
+  document.getElementById("fairUpdateMessage").value = "";
+}
+</script>
+
+<section class="music-section" id="fair-genres">
+  <h2>🎼 EXPLORE MUSIC GENRES</h2>
+  <p>Choose your favourite music category.</p>
+
+  <div class="music-card">
+    <select id="fairGenre" onchange="fairShowGenre()">
+      <option value="">Select Music Genre</option>
+      <option>Bongo Flava</option>
+      <option>Gospel</option>
+      <option>Hip Hop</option>
+      <option>Amapiano</option>
+      <option>Afrobeat</option>
+      <option>Reggae</option>
+      <option>R&B</option>
+      <option>Gengetone</option>
+      <option>Dancehall</option>
+      <option>Traditional Music</option>
+    </select>
+
+    <button onclick="fairShowGenre()">Explore Genre</button>
+
+    <div id="fairGenreResult">
+      <p>Select a genre to explore.</p>
+    </div>
+  </div>
+
+  <div class="music-card">
+    <h3>⭐ Recommended Categories</h3>
+    <div id="fairGenreButtons">
+      <button onclick="fairChooseGenre('Bongo Flava')">Bongo Flava</button>
+      <button onclick="fairChooseGenre('Gospel')">Gospel</button>
+      <button onclick="fairChooseGenre('Hip Hop')">Hip Hop</button>
+      <button onclick="fairChooseGenre('Amapiano')">Amapiano</button>
+      <button onclick="fairChooseGenre('Afrobeat')">Afrobeat</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function fairChooseGenre(genre) {
+  document.getElementById("fairGenre").value = genre;
+  fairShowGenre();
+}
+
+function fairShowGenre() {
+  const genre = document.getElementById("fairGenre").value;
+  const result = document.getElementById("fairGenreResult");
+
+  if (!genre) {
+    result.textContent = "Please select a music genre.";
+    return;
+  }
+
+  result.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "🎵 " + genre;
+
+  const message = document.createElement("p");
+  message.textContent =
+    "Explore " + genre + " music and discover new artists on FAIR MUSIC.";
+
+  result.appendChild(heading);
+  result.appendChild(message);
+}
+</script>
+
+<section class="music-section" id="fair-charts">
+  <h2>🏆 FAIR MUSIC TOP CHARTS</h2>
+
+  <div class="music-card">
+    <h3>🔥 Trending Songs</h3>
+    <div id="fairTrending">
+      <p>No trending songs yet.</p>
+    </div>
+  </div>
+
+  <div class="music-card">
+    <h3>🎤 Top Artists</h3>
+    <div id="fairTopArtists">
+      <p>Artist rankings will appear here.</p>
+    </div>
+  </div>
+
+  <div class="music-card">
+    <h3>📈 Song Rankings Demo</h3>
+    <input type="text" id="chartSong"
+      placeholder="Song title">
+
+    <input type="text" id="chartArtist"
+      placeholder="Artist name">
+
+    <input type="number" id="chartPlays"
+      placeholder="Number of plays">
+
+    <button onclick="fairAddChartSong()">
+      Add Song to Charts
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>🥇 Artist of the Month</h3>
+    <p id="fairArtistMonth">Coming soon...</p>
+  </div>
+</section>
+
+<script>
+var fairChartSongs = [];
+
+function fairAddChartSong() {
+  const song = document.getElementById("chartSong").value.trim();
+  const artist = document.getElementById("chartArtist").value.trim();
+  const plays = Number(document.getElementById("chartPlays").value);
+
+  if (!song || !artist || !Number.isSafeInteger(plays) || plays < 0) {
+    fairMessage("Enter valid song, artist and plays.");
+    return;
+  }
+
+  fairChartSongs.push({song, artist, plays});
+
+  fairChartSongs.sort((a, b) => b.plays - a.plays);
+
+  document.getElementById("fairTrending").innerHTML = "";
+  document.getElementById("fairTopArtists").innerHTML = "";
+
+  fairChartSongs.slice(0, 10).forEach((item, index) => {
+    const p = document.createElement("p");
+    p.textContent = (index + 1) + ". " + item.song +
+      " — " + item.artist + " (" + item.plays + " plays)";
+    document.getElementById("fairTrending").appendChild(p);
+  });
+
+  const totals = {};
+  fairChartSongs.forEach(item => {
+    totals[item.artist] = (totals[item.artist] || 0) + item.plays;
+  });
+
+  Object.entries(totals)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10)
+    .forEach((item, index) => {
+      const p = document.createElement("p");
+      p.textContent = (index + 1) + ". " + item[0] +
+        " — " + item[1] + " plays";
+      document.getElementById("fairTopArtists").appendChild(p);
+    });
+
+  if (fairChartSongs.length > 0) {
+    document.getElementById("fairArtistMonth").textContent =
+      Object.entries(totals).sort((a, b) => b[1] - a[1])[0][0];
+  }
+
+  document.getElementById("chartSong").value = "";
+  document.getElementById("chartArtist").value = "";
+  document.getElementById("chartPlays").value = "";
+}
+</script>
+
+<section class="music-section" id="fair-releases">
+  <h2>💿 FAIR MUSIC ALBUMS & RELEASES</h2>
+
+  <div class="music-card">
+    <h3>🎤 Artist Release Studio</h3>
+
+    <input type="text" id="releaseArtist"
+      placeholder="Artist name">
+
+    <input type="text" id="releaseTitle"
+      placeholder="Album or EP title">
+
+    <select id="releaseType">
+      <option value="Single">Single</option>
+      <option value="EP">EP</option>
+      <option value="Album">Album</option>
+    </select>
+
+    <input type="date" id="releaseDate">
+
+    <input type="file" id="releaseCover"
+      accept="image/*">
+
+    <button onclick="fairPublishRelease()">
+      Publish Release
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>🌟 New Releases</h3>
+    <div id="fairReleaseList">
+      <p>No releases yet.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+var fairReleases = [];
+
+function fairPublishRelease() {
+  const artist = document.getElementById("releaseArtist").value.trim();
+  const title = document.getElementById("releaseTitle").value.trim();
+  const type = document.getElementById("releaseType").value;
+  const date = document.getElementById("releaseDate").value;
+  const cover = document.getElementById("releaseCover").files[0];
+
+  if (!artist || !title || !date) {
+    fairMessage("Enter artist, release title and date.");
+    return;
+  }
+
+  if (cover && !cover.type.startsWith("image/")) {
+    fairMessage("Please select a valid image.");
+    return;
+  }
+
+  const release = {artist, title, type, date};
+  fairReleases.push(release);
+
+  const list = document.getElementById("fairReleaseList");
+  list.innerHTML = "";
+
+  fairReleases.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "music-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "💿 " + item.title;
+
+    const info = document.createElement("p");
+    info.textContent = item.artist + " | " +
+      item.type + " | Release: " + item.date;
+
+    card.appendChild(heading);
+    card.appendChild(info);
+    list.appendChild(card);
+  });
+
+  fairMessage("Release demo added successfully!");
+}
+</script>
+
+<section class="music-section" id="fair-reports">
+  <h2>🛡️ FAIR MUSIC QUALITY & REPORTS</h2>
+
+  <div class="music-card">
+    <h3>⭐ Rate a Song</h3>
+    <input type="text" id="fairRatingSong"
+      placeholder="Song title">
+    <select id="fairSongRating">
+      <option value="">Select rating</option>
+      <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+      <option value="4">⭐⭐⭐⭐ Very Good</option>
+      <option value="3">⭐⭐⭐ Good</option>
+      <option value="2">⭐⭐ Poor</option>
+      <option value="1">⭐ Very Poor</option>
+    </select>
+    <button onclick="fairRateSong()">Submit Rating</button>
+  </div>
+
+  <div class="music-card">
+    <h3>🚨 Report a Song</h3>
+    <input type="text" id="fairReportSong"
+      placeholder="Song title">
+    <select id="fairReportReason">
+      <option value="">Select report reason</option>
+      <option>Copyright violation</option>
+      <option>Wrong or misleading information</option>
+      <option>Inappropriate content</option>
+      <option>Audio quality problem</option>
+      <option>Other problem</option>
+    </select>
+    <textarea id="fairReportDetails"
+      placeholder="Explain the problem"
+      rows="3"></textarea>
+    <button onclick="fairSubmitReport()">Submit Report</button>
+  </div>
+
+  <div class="music-card">
+    <h3>📋 Owner Report Center</h3>
+    <p>Total demo reports: <strong id="fairReportCount">0</strong></p>
+    <div id="fairReportList">
+      <p>No reports submitted.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+var fairReports = [];
+var fairRatings = [];
+
+function fairRateSong() {
+  const song = document.getElementById("fairRatingSong").value.trim();
+  const rating = document.getElementById("fairSongRating").value;
+
+  if (!song || !rating) {
+    fairMessage("Enter song title and rating.");
+    return;
+  }
+
+  fairRatings.push({song, rating: Number(rating)});
+  fairMessage("Thank you! Your demo rating was recorded.");
+}
+
+function fairSubmitReport() {
+  const song = document.getElementById("fairReportSong").value.trim();
+  const reason = document.getElementById("fairReportReason").value;
+  const details = document.getElementById("fairReportDetails").value.trim();
+
+  if (!song || !reason) {
+    fairMessage("Enter song title and report reason.");
+    return;
+  }
+
+  fairReports.push({
+    song: song,
+    reason: reason,
+    details: details
+  });
+
+  document.getElementById("fairReportCount").textContent =
+    fairReports.length;
+
+  const list = document.getElementById("fairReportList");
+  list.innerHTML = "";
+
+  fairReports.forEach(function(report, index) {
+    const item = document.createElement("div");
+    item.className = "music-card";
+
+    const title = document.createElement("p");
+    title.textContent = (index + 1) + ". " + report.song;
+
+    const reasonText = document.createElement("p");
+    reasonText.textContent = "Reason: " + report.reason;
+
+    const detailsText = document.createElement("p");
+    detailsText.textContent = report.details;
+
+    item.appendChild(title);
+    item.appendChild(reasonText);
+    item.appendChild(detailsText);
+    list.appendChild(item);
+  });
+
+  document.getElementById("fairReportSong").value = "";
+  document.getElementById("fairReportReason").value = "";
+  document.getElementById("fairReportDetails").value = "";
+
+  fairMessage("Your demo report has been submitted.");
+}
+</script>
+
+<section class="music-section" id="fair-support">
+  <h2>💬 FAIR MUSIC HELP CENTER</h2>
+  <p>We are here to help artists and music lovers.</p>
+
+  <div class="music-card">
+    <h3>📩 Contact Support</h3>
+
+    <input type="text" id="supportName"
+      placeholder="Your full name">
+
+    <input type="email" id="supportEmail"
+      placeholder="Your email address">
+
+    <select id="supportCategory">
+      <option value="">Select support category</option>
+      <option>Account Problem</option>
+      <option>Music Upload Problem</option>
+      <option>Payment Problem</option>
+      <option>Copyright Problem</option>
+      <option>Other Question</option>
+    </select>
+
+    <textarea id="supportMessage"
+      placeholder="Describe your problem..."
+      rows="4"></textarea>
+
+    <button onclick="fairSendSupport()">
+      Send Support Request
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>❓ Frequently Asked Questions</h3>
+
+    <details>
+      <summary>How can artists upload music?</summary>
+      <p>Artists can use the Artist Upload section.</p>
+    </details>
+
+    <details>
+      <summary>How do artists earn money?</summary>
+      <p>Artists receive an agreed share of eligible music revenue.</p>
+    </details>
+
+    <details>
+      <summary>How can listeners create playlists?</summary>
+      <p>Use the My Playlist section.</p>
+    </details>
+
+    <details>
+      <summary>How can I contact FAIR MUSIC?</summary>
+      <p>Send a message through this Help Center.</p>
+    </details>
+  </div>
+
+  <div class="music-card">
+    <h3>👑 Owner Support Center</h3>
+    <p>Total demo support requests:
+      <strong id="fairSupportCount">0</strong>
+    </p>
+    <div id="fairSupportList">
+      <p>No support requests yet.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+var fairSupportRequests = [];
+
+function fairSendSupport() {
+  const name = document.getElementById("supportName").value.trim();
+  const email = document.getElementById("supportEmail").value.trim();
+  const category = document.getElementById("supportCategory").value;
+  const message = document.getElementById("supportMessage").value.trim();
+
+  if (!name || !email || !category || !message) {
+    fairMessage("Please complete all support fields.");
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    fairMessage("Enter a valid email address.");
+    return;
+  }
+
+  fairSupportRequests.push({
+    name: name,
+    email: email,
+    category: category,
+    message: message
+  });
+
+  document.getElementById("fairSupportCount").textContent =
+    fairSupportRequests.length;
+
+  const list = document.getElementById("fairSupportList");
+  list.innerHTML = "";
+
+  fairSupportRequests.forEach(function(request, index) {
+    const item = document.createElement("div");
+    item.className = "music-card";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Request " + (index + 1);
+
+    const details = document.createElement("p");
+    details.textContent =
+      request.name + " | " + request.category +
+      " | " + request.email + " | " + request.message;
+
+    item.appendChild(heading);
+    item.appendChild(details);
+    list.appendChild(item);
+  });
+
+  document.getElementById("supportName").value = "";
+  document.getElementById("supportEmail").value = "";
+  document.getElementById("supportCategory").value = "";
+  document.getElementById("supportMessage").value = "";
+
+  fairMessage("Support demo request received.");
+}
+</script>
+
+<section class="music-section" id="fair-subscriptions">
+  <h2>💳 FAIR MUSIC PLANS & PAYMENTS</h2>
+
+  <div class="music-card">
+    <h3>🎧 FREE PLAN</h3>
+    <p>Enjoy music with advertisements.</p>
+    <p>Price: KSh 0</p>
+    <button onclick="fairSelectPlan('Free')">
+      Choose Free
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>⭐ PREMIUM PLAN</h3>
+    <p>Enjoy an enhanced listening experience.</p>
+    <p>Premium price: Coming soon</p>
+    <button onclick="fairSelectPlan('Premium')">
+      Choose Premium
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>🎤 ARTIST PAYMENT INFORMATION</h3>
+    <p>Artists can review their eligible music earnings.</p>
+    <input type="text" id="fairPaymentArtist"
+      placeholder="Artist name">
+    <select id="fairPaymentMethod">
+      <option value="">Select payment method</option>
+      <option value="M-Pesa">M-Pesa</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+    </select>
+    <button onclick="fairArtistPaymentSetup()">
+      Save Payment Preference
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>👑 OWNER PAYMENT MANAGEMENT</h3>
+    <p>Manage subscription and platform payment settings.</p>
+    <p>Payment provider: Not connected</p>
+    <p>Live transactions: 0</p>
+    <button onclick="fairMessage('Payment provider integration is pending.')">
+      Payment System Status
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>📋 My Subscription</h3>
+    <p id="fairCurrentPlan">No plan selected.</p>
+  </div>
+</section>
+
+<script>
+function fairSelectPlan(plan) {
+  document.getElementById("fairCurrentPlan").textContent =
+    "Selected plan: " + plan +
+    ". This is a demo selection, not a paid subscription.";
+
+  fairMessage(plan + " plan selected successfully.");
+}
+
+function fairArtistPaymentSetup() {
+  const artist = document.getElementById("fairPaymentArtist").value.trim();
+  const method = document.getElementById("fairPaymentMethod").value;
+
+  if (!artist || !method) {
+    fairMessage("Enter artist name and payment method.");
+    return;
+  }
+
+  fairMessage(
+    "Demo payment preference selected for " +
+    artist + ": " + method +
+    ". Secure payment verification is still required."
+  );
+}
+</script>
+
+<style>
+#fair-legal {
+  background:#101322;
+  color:white;
+  padding:25px 15px;
+  border-radius:15px;
+  font-family:Arial,sans-serif;
+  margin-top:20px;
+}
+#fair-legal h2 { color:#20e0a0; }
+#fair-legal .legal-card {
+  background:#20263a;
+  padding:15px;
+  margin:12px 0;
+  border-radius:10px;
+  line-height:1.6;
+}
+#fair-legal button {
+  background:#20e0a0;
+  color:#101322;
+  border:0;
+  padding:11px 18px;
+  border-radius:7px;
+  font-weight:bold;
+  margin-top:10px;
+}
+</style>
+
+<section id="fair-legal">
+  <h2>📜 FAIR MUSIC – Legal & Privacy</h2>
+  <p>Fair Music respects artists, listeners and original music.</p>
+
+  <div class="legal-card">
+    <h3>🎵 1. Music Ownership</h3>
+    <p>Artists must upload music they own or have permission to distribute. Copyright remains with its rightful owner.</p>
+  </div>
+
+  <div class="legal-card">
+    <h3>💰 2. Artist Earnings</h3>
+    <p>The proposed starting artist revenue share is 30%. Any increase will follow the official FAIR MUSIC revenue policy. Earnings must be calculated from verified revenue and listening activity.</p>
+  </div>
+
+  <div class="legal-card">
+    <h3>📢 3. Advertisements</h3>
+    <p>FAIR MUSIC may display advertisements. Advertising revenue and any artist share will follow the published platform policy.</p>
+  </div>
+
+  <div class="legal-card">
+    <h3>🔐 4. Privacy Policy</h3>
+    <p>Users should be informed how their personal information is collected, used, stored and protected. FAIR MUSIC must publish a complete privacy policy before collecting real user data.</p>
+  </div>
+
+  <div class="legal-card">
+    <h3>🚫 5. Prohibited Content</h3>
+    <p>Users must not upload stolen music, unlawful content or material that violates another person's rights.</p>
+  </div>
+
+  <div class="legal-card">
+    <h3>📩 6. Contact & Support</h3>
+    <p>Users can contact the FAIR MUSIC support team for copyright complaints, account issues and other questions.</p>
+  </div>
+
+  <div class="legal-card">
+    <h3>✅ User Agreement</h3>
+    <label>
+      <input type="checkbox" id="fairAgree">
+      I have read and agree to the FAIR MUSIC terms.
+    </label>
+    <br>
+    <button onclick="fairAcceptTerms()">Accept Terms</button>
+    <p id="fairLegalMessage"></p>
+  </div>
+</section>
+
+<script>
+function fairAcceptTerms() {
+  const agreed = document.getElementById("fairAgree").checked;
+  const message = document.getElementById("fairLegalMessage");
+
+  if (!agreed) {
+    message.textContent = "Please read and accept the terms first.";
+    return;
+  }
+
+  message.textContent = "Thank you for reviewing the FAIR MUSIC terms.";
+}
+</script>
 
 </body>
 </html>
