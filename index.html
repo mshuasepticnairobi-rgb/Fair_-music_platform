@@ -1379,5 +1379,2243 @@ function fairAcceptTerms() {
   message.textContent = "Thank you for reviewing the FAIR MUSIC terms.";
 }
 </script>
+<style>
+#fair-navigation {
+  background:#101322;
+  padding:20px;
+  border-radius:15px;
+  color:white;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-navigation h2 {color:#20e0a0;}
+.fair-nav-links {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.fair-nav-links a {
+  display:block;
+  background:#20263a;
+  color:#20e0a0;
+  text-decoration:none;
+  padding:14px 8px;
+  text-align:center;
+  border-radius:8px;
+  font-weight:bold;
+}
+.fair-nav-links a:hover {
+  background:#20e0a0;
+  color:#101322;
+}
+</style>
+
+<section id="fair-navigation">
+  <h2>🎵 FAIR MUSIC MENU</h2>
+  <p>Explore your music world.</p>
+
+  <nav class="fair-nav-links">
+    <a href="#fair-accounts">👤 Accounts</a>
+    <a href="#fair-dashboards">📊 Dashboard</a>
+    <a href="#fair-discovery">🔎 Discover Music</a>
+    <a href="#fair-genres">🎼 Genres</a>
+    <a href="#fair-charts">🏆 Top Charts</a>
+    <a href="#fair-releases">💿 Albums</a>
+    <a href="#fair-community">👥 Community</a>
+    <a href="#fair-royalties">💰 Royalties</a>
+    <a href="#fair-advertisements">📢 Advertisements</a>
+    <a href="#fair-support">🆘 Help Center</a>
+    <a href="#fair-subscriptions">⭐ Subscriptions</a>
+    <a href="#fair-legal">📜 Terms & Privacy</a>
+  </nav>
+</section>
+
+<style>
+/* FAIR MUSIC RESPONSIVE DESIGN */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img, video, audio {
+  max-width: 100%;
+}
+
+input, select, textarea {
+  max-width: 100%;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  max-width: 100%;
+}
+
+@media screen and (max-width: 600px) {
+  section {
+    width: 100%;
+    padding: 16px 12px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .fair-nav-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .fair-nav-links a {
+    font-size: 13px;
+    padding: 12px 5px;
+  }
+
+  .music-card,
+  .legal-card {
+    width: 100%;
+    padding: 12px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+  }
+
+  audio {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 601px) {
+  .fair-nav-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+
+<style>
+#fair-home {
+  background:linear-gradient(140deg,#101322,#20263a);
+  color:white;
+  padding:45px 18px;
+  margin:20px 0;
+  border-radius:18px;
+  text-align:center;
+  font-family:Arial,sans-serif;
+}
+#fair-home .fair-logo {
+  font-size:42px;
+  margin-bottom:10px;
+}
+#fair-home h1 {
+  color:#20e0a0;
+  font-size:36px;
+  margin:12px 0;
+}
+#fair-home p {
+  line-height:1.7;
+  max-width:600px;
+  margin:12px auto;
+}
+#fair-home .fair-home-button {
+  display:inline-block;
+  background:#20e0a0;
+  color:#101322;
+  text-decoration:none;
+  padding:13px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  margin:8px 5px;
+}
+#fair-home .fair-home-secondary {
+  background:transparent;
+  color:#20e0a0;
+  border:1px solid #20e0a0;
+}
+#fair-home .fair-home-note {
+  color:#c5cbd8;
+  font-size:13px;
+  margin-top:25px;
+}
+@media(max-width:600px) {
+  #fair-home h1 {font-size:29px;}
+  #fair-home {padding:35px 14px;}
+  #fair-home .fair-home-button {
+    display:block;
+    margin:10px auto;
+    max-width:260px;
+  }
+}
+</style>
+
+<section id="fair-home">
+  <div class="fair-logo">🎵</div>
+  <h1>FAIR MUSIC</h1>
+  <h2>Discover Music. Support Artists. Earn Fairly.</h2>
+
+  <p>
+    Welcome to FAIR MUSIC — a platform built to connect
+    music lovers with talented artists.
+    Discover new sounds, enjoy your favourite songs
+    and support the artists behind the music.
+  </p>
+
+  <a class="fair-home-button" href="#fair-discovery">
+    🎧 Explore Music
+  </a>
+
+  <a class="fair-home-button fair-home-secondary"
+     href="#fair-accounts">
+    🎤 Join FAIR MUSIC
+  </a>
+
+  <p class="fair-home-note">
+    A fairer music future starts here.
+    © FAIR MUSIC
+  </p>
+</section>
+
+<style>
+#fair-footer {
+  background:#080c18;
+  color:#d4d9e5;
+  padding:30px 18px;
+  margin-top:25px;
+  border-top:2px solid #20e0a0;
+  border-radius:12px;
+  text-align:center;
+  font-family:Arial,sans-serif;
+}
+#fair-footer h2 {
+  color:#20e0a0;
+}
+#fair-footer .footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:16px;
+  margin:20px 0;
+}
+#fair-footer a {
+  color:#20e0a0;
+  text-decoration:none;
+}
+#fair-footer p {
+  line-height:1.7;
+}
+#fair-footer .footer-copy {
+  color:#929bad;
+  font-size:13px;
+  border-top:1px solid #303749;
+  padding-top:15px;
+}
+</style>
+
+<footer id="fair-footer">
+  <h2>🎵 FAIR MUSIC</h2>
+  <p>Discover Music. Support Artists. Earn Fairly.</p>
+
+  <div class="footer-links">
+    <a href="#fair-home">Home</a>
+    <a href="#fair-discovery">Explore Music</a>
+    <a href="#fair-accounts">Join Us</a>
+    <a href="#fair-support">Help Center</a>
+    <a href="#fair-legal">Terms & Privacy</a>
+  </div>
+
+  <p>
+    Built for artists and music lovers.
+    Together, let's create a fair music future.
+  </p>
+
+  <div class="footer-copy">
+    © <span id="fairYear"></span> FAIR MUSIC.
+    All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById("fairYear").textContent =
+  new Date().getFullYear();
+</script>
+
+<style>
+#fair-footer {
+  background:#080c18;
+  color:#d4d9e5;
+  padding:30px 18px;
+  margin-top:25px;
+  border-top:2px solid #20e0a0;
+  border-radius:12px;
+  text-align:center;
+  font-family:Arial,sans-serif;
+}
+#fair-footer h2 {
+  color:#20e0a0;
+}
+#fair-footer .footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:16px;
+  margin:20px 0;
+}
+#fair-footer a {
+  color:#20e0a0;
+  text-decoration:none;
+}
+#fair-footer p {
+  line-height:1.7;
+}
+#fair-footer .footer-copy {
+  color:#929bad;
+  font-size:13px;
+  border-top:1px solid #303749;
+  padding-top:15px;
+}
+</style>
+
+<footer id="fair-footer">
+  <h2>🎵 FAIR MUSIC</h2>
+  <p>Discover Music. Support Artists. Earn Fairly.</p>
+
+  <div class="footer-links">
+    <a href="#fair-home">Home</a>
+    <a href="#fair-discovery">Explore Music</a>
+    <a href="#fair-accounts">Join Us</a>
+    <a href="#fair-support">Help Center</a>
+    <a href="#fair-legal">Terms & Privacy</a>
+  </div>
+
+  <p>
+    Built for artists and music lovers.
+    Together, let's create a fair music future.
+  </p>
+
+  <div class="footer-copy">
+    © <span id="fairYear"></span> FAIR MUSIC.
+    All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById("fairYear").textContent =
+  new Date().getFullYear();
+</script>
+
+<style>
+#fair-history {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-history h2 {
+  color:#20e0a0;
+}
+.fair-history-card {
+  background:#20263a;
+  padding:14px;
+  border-radius:10px;
+  margin:10px 0;
+}
+#fair-history button {
+  background:#20e0a0;
+  color:#101322;
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  font-weight:bold;
+}
+#fairHistoryList {
+  margin-top:15px;
+}
+</style>
+
+<section id="fair-history">
+  <h2>🕘 Recently Played</h2>
+  <p>Your recent music activity.</p>
+
+  <div class="fair-history-card">
+    <p>🎧 Listening History</p>
+    <div id="fairHistoryList">
+      <p>No listening history yet.</p>
+    </div>
+  </div>
+
+  <button onclick="fairAddHistory()">
+    + Add Demo Listening Record
+  </button>
+
+  <p style="color:#aab2c3;font-size:13px;">
+    Demo feature: records are temporary and will reset
+    when the page is refreshed.
+  </p>
+</section>
+
+<script>
+const fairListeningHistory = [];
+
+function fairAddHistory() {
+  const song = prompt("Enter song title:");
+  if (!song || !song.trim()) return;
+
+  fairListeningHistory.unshift(song.trim());
+
+  const list = document.getElementById("fairHistoryList");
+  list.innerHTML = "";
+
+  fairListeningHistory.forEach(function(title) {
+    const item = document.createElement("div");
+    item.className = "fair-history-card";
+    item.textContent = "🎵 " + title;
+    list.appendChild(item);
+  });
+}
+</script>
+
+<style>
+#fair-artist-profile {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-artist-profile h2 {
+  color:#20e0a0;
+}
+.fair-profile-card {
+  background:#20263a;
+  padding:16px;
+  border-radius:10px;
+  margin-top:12px;
+}
+#fair-artist-profile input,
+#fair-artist-profile textarea,
+#fair-artist-profile select {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:7px;
+  border:0;
+}
+#fair-artist-profile button {
+  background:#20e0a0;
+  color:#101322;
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-artist-profile">
+  <h2>🎤 Artist Profile</h2>
+  <p>Create your music identity on FAIR MUSIC.</p>
+
+  <div class="fair-profile-card">
+    <input id="fairStageName" type="text"
+      placeholder="Artist / Stage Name">
+
+    <select id="fairArtistGenre">
+      <option value="">Select Music Genre</option>
+      <option>Bongo Flava</option>
+      <option>Gospel</option>
+      <option>Hip Hop</option>
+      <option>Afrobeat</option>
+      <option>Amapiano</option>
+      <option>Reggae</option>
+      <option>R&B</option>
+      <option>Gengetone</option>
+    </select>
+
+    <textarea id="fairArtistBio"
+      placeholder="Tell listeners about yourself"></textarea>
+
+    <button onclick="fairCreateArtistProfile()">
+      Create Profile
+    </button>
+  </div>
+
+  <div class="fair-profile-card" id="fairArtistProfileResult">
+    <p>Your artist profile will appear here.</p>
+  </div>
+</section>
+
+<script>
+function fairCreateArtistProfile() {
+  const name = document.getElementById("fairStageName").value.trim();
+  const genre = document.getElementById("fairArtistGenre").value;
+  const bio = document.getElementById("fairArtistBio").value.trim();
+
+  if (!name || !genre || !bio) {
+    alert("Please complete all artist profile fields.");
+    return;
+  }
+
+  const result = document.getElementById("fairArtistProfileResult");
+  result.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "🎙️ " + name;
+
+  const category = document.createElement("p");
+  category.textContent = "Genre: " + genre;
+
+  const description = document.createElement("p");
+  description.textContent = bio;
+
+  result.append(heading, category, description);
+  alert("Artist profile preview created!");
+}
+</script>
+
+<style>
+#fair-player {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-player h2 {
+  color:#20e0a0;
+}
+.fair-player-box {
+  background:#20263a;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+}
+.fair-player-icon {
+  font-size:45px;
+  margin:10px;
+}
+#fair-player audio {
+  width:100%;
+  margin-top:15px;
+}
+</style>
+
+<section id="fair-player">
+  <h2>🎧 FAIR MUSIC PLAYER</h2>
+  <div class="fair-player-box">
+    <div class="fair-player-icon">🎵</div>
+    <h3>Enjoy Your Music</h3>
+    <p>Select an uploaded audio file to listen.</p>
+
+    <input type="file" id="fairLocalSong" accept="audio/*">
+    <audio id="fairAudioPlayer" controls></audio>
+
+    <p id="fairPlayerMessage">
+      No music selected yet.
+    </p>
+  </div>
+</section>
+
+<script>
+let fairCurrentAudioURL = null;
+
+document.getElementById("fairLocalSong")
+.addEventListener("change", function() {
+  const file = this.files[0];
+  const player = document.getElementById("fairAudioPlayer");
+  const message = document.getElementById("fairPlayerMessage");
+
+  if (!file) return;
+
+  if (fairCurrentAudioURL) {
+    URL.revokeObjectURL(fairCurrentAudioURL);
+  }
+
+  fairCurrentAudioURL = URL.createObjectURL(file);
+  player.src = fairCurrentAudioURL;
+  message.textContent = "Now selected: " + file.name;
+});
+</script>
+
+<style>
+#fair-verification {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-verification h2 {
+  color:#20e0a0;
+}
+.fair-verify-card {
+  background:#20263a;
+  padding:16px;
+  border-radius:10px;
+}
+#fair-verification input,
+#fair-verification textarea {
+  width:100%;
+  padding:12px;
+  margin:9px 0;
+  border:0;
+  border-radius:7px;
+}
+#fair-verification button {
+  background:#20e0a0;
+  color:#101322;
+  padding:12px 18px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-verification">
+  <h2>☑️ Artist Verification</h2>
+  <p>Apply for an official FAIR MUSIC artist badge.</p>
+
+  <div class="fair-verify-card">
+    <input id="fairVerifyName"
+      type="text" placeholder="Artist full name">
+
+    <input id="fairVerifyEmail"
+      type="email" placeholder="Artist email">
+
+    <input id="fairVerifyLink"
+      type="url" placeholder="Official music or social profile link">
+
+    <textarea id="fairVerifyReason"
+      placeholder="Tell us about your music career"></textarea>
+
+    <button onclick="fairSubmitVerification()">
+      Submit Verification Request
+    </button>
+
+    <p id="fairVerifyMessage"></p>
+  </div>
+</section>
+
+<script>
+function fairSubmitVerification() {
+  const name = document.getElementById("fairVerifyName").value.trim();
+  const email = document.getElementById("fairVerifyEmail").value.trim();
+  const link = document.getElementById("fairVerifyLink").value.trim();
+  const reason = document.getElementById("fairVerifyReason").value.trim();
+
+  const message = document.getElementById("fairVerifyMessage");
+
+  if (!name || !email || !link || !reason) {
+    message.textContent = "Please complete all fields.";
+    return;
+  }
+
+  message.textContent =
+    "Your verification request preview is ready. Server submission is not connected yet.";
+}
+</script>
+
+<style>
+#fair-upload-guide {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-upload-guide h2 {
+  color:#20e0a0;
+}
+.fair-guide-card {
+  background:#20263a;
+  padding:15px;
+  margin:12px 0;
+  border-radius:10px;
+  line-height:1.7;
+}
+.fair-guide-card h3 {
+  color:#20e0a0;
+}
+</style>
+
+<section id="fair-upload-guide">
+  <h2>🎤 Artist Upload Guidelines</h2>
+  <p>Important information for every FAIR MUSIC artist.</p>
+
+  <div class="fair-guide-card">
+    <h3>1. Original Music</h3>
+    <p>Upload music that you own or have legal permission to distribute.</p>
+  </div>
+
+  <div class="fair-guide-card">
+    <h3>2. Audio Quality</h3>
+    <p>Upload clear audio files in supported formats such as MP3 or WAV.</p>
+  </div>
+
+  <div class="fair-guide-card">
+    <h3>3. Song Information</h3>
+    <p>Provide the correct song title, artist name and music genre.</p>
+  </div>
+
+  <div class="fair-guide-card">
+    <h3>4. Copyright Protection</h3>
+    <p>Do not upload stolen music or music belonging to another artist without permission.</p>
+  </div>
+
+  <div class="fair-guide-card">
+    <h3>5. Fair Earnings</h3>
+    <p>Eligible artists start with a proposed 30% revenue share, subject to FAIR MUSIC's published royalty policy.</p>
+  </div>
+
+  <div class="fair-guide-card">
+    <h3>6. Respect Listeners</h3>
+    <p>All uploaded content must follow the platform rules and applicable laws.</p>
+  </div>
+</section>
+
+<style>
+#fair-feedback {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-feedback h2 {
+  color:#20e0a0;
+}
+.fair-feedback-card {
+  background:#20263a;
+  padding:16px;
+  border-radius:10px;
+}
+#fair-feedback select,
+#fair-feedback textarea,
+#fair-feedback input {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:0;
+  border-radius:7px;
+}
+#fair-feedback button {
+  background:#20e0a0;
+  color:#101322;
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-feedback">
+  <h2>⭐ FAIR MUSIC Feedback</h2>
+  <p>Your opinion helps us improve.</p>
+
+  <div class="fair-feedback-card">
+    <input id="fairFeedbackName"
+      type="text" placeholder="Your name (optional)">
+
+    <select id="fairFeedbackRating">
+      <option value="">Rate FAIR MUSIC</option>
+      <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+      <option value="4">⭐⭐⭐⭐ Very Good</option>
+      <option value="3">⭐⭐⭐ Good</option>
+      <option value="2">⭐⭐ Needs Improvement</option>
+      <option value="1">⭐ Poor</option>
+    </select>
+
+    <textarea id="fairFeedbackText"
+      placeholder="Write your feedback here..."></textarea>
+
+    <button onclick="fairSubmitFeedback()">
+      Submit Feedback
+    </button>
+
+    <p id="fairFeedbackMessage"></p>
+  </div>
+</section>
+
+<script>
+function fairSubmitFeedback() {
+  const rating = document.getElementById("fairFeedbackRating").value;
+  const feedback = document.getElementById("fairFeedbackText").value.trim();
+  const message = document.getElementById("fairFeedbackMessage");
+
+  if (!rating || !feedback) {
+    message.textContent = "Please select a rating and write your feedback.";
+    return;
+  }
+
+  message.textContent =
+    "Thank you! Your feedback preview has been created. Server submission is not connected yet.";
+}
+</script>
+
+<style>
+#fair-notifications {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-notifications h2 {
+  color:#20e0a0;
+}
+.fair-notice {
+  background:#20263a;
+  padding:14px;
+  margin:10px 0;
+  border-radius:9px;
+  border-left:4px solid #20e0a0;
+}
+#fair-notifications button {
+  background:#20e0a0;
+  color:#101322;
+  padding:10px 16px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-notifications">
+  <h2>🔔 Notifications Center</h2>
+  <p>Stay updated with FAIR MUSIC.</p>
+
+  <div id="fairNoticeList">
+    <div class="fair-notice">
+      🎵 Welcome to FAIR MUSIC!
+    </div>
+    <div class="fair-notice">
+      🎤 Artists can prepare their music releases.
+    </div>
+    <div class="fair-notice">
+      ⭐ Discover new music and support artists.
+    </div>
+  </div>
+
+  <button onclick="fairAddNotification()">
+    + Add Demo Notification
+  </button>
+
+  <p style="font-size:12px;color:#aab2c3;">
+    Demo notifications only. Real notifications require a backend.
+  </p>
+</section>
+
+<script>
+function fairAddNotification() {
+  const message = prompt("Enter notification message:");
+  if (!message || !message.trim()) return;
+
+  const item = document.createElement("div");
+  item.className = "fair-notice";
+  item.textContent = "🔔 " + message.trim();
+
+  document.getElementById("fairNoticeList").prepend(item);
+}
+</script>
+
+<style>
+#fair-statements {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-statements h2 {
+  color:#20e0a0;
+}
+.fair-statement-card {
+  background:#20263a;
+  padding:16px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.fair-statement-card input {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:0;
+  border-radius:7px;
+}
+#fair-statements button {
+  background:#20e0a0;
+  color:#101322;
+  padding:12px 18px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+}
+#fairStatementResult {
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+</style>
+
+<section id="fair-statements">
+  <h2>💰 Artist Revenue Statement</h2>
+  <p>Preview your estimated music revenue share.</p>
+
+  <div class="fair-statement-card">
+    <input id="fairStatementArtist"
+      type="text" placeholder="Artist name">
+
+    <input id="fairStatementSong"
+      type="text" placeholder="Song title">
+
+    <input id="fairStatementRevenue"
+      type="number" min="0" step="0.01"
+      placeholder="Total eligible song revenue">
+
+    <input id="fairStatementRate"
+      type="number" min="0" max="100"
+      value="30" placeholder="Artist percentage">
+
+    <button onclick="fairGenerateStatement()">
+      Calculate Statement
+    </button>
+
+    <div id="fairStatementResult"></div>
+  </div>
+
+  <p style="font-size:12px;color:#aab2c3;">
+    Demo calculation only. Actual earnings require verified revenue,
+    a backend and approved royalty rules.
+  </p>
+</section>
+
+<script>
+function fairGenerateStatement() {
+  const artist = document.getElementById("fairStatementArtist").value.trim();
+  const song = document.getElementById("fairStatementSong").value.trim();
+  const revenue = Number(document.getElementById("fairStatementRevenue").value);
+  const rate = Number(document.getElementById("fairStatementRate").value);
+  const result = document.getElementById("fairStatementResult");
+
+  if (!artist || !song ||
+      document.getElementById("fairStatementRevenue").value === "" ||
+      document.getElementById("fairStatementRate").value === "" ||
+      !Number.isFinite(revenue) || revenue < 0 ||
+      !Number.isFinite(rate) || rate < 0 || rate > 100) {
+    result.textContent = "Please enter valid information.";
+    return;
+  }
+
+  const artistShare = revenue * rate / 100;
+  const platformShare = revenue - artistShare;
+
+  result.innerHTML = "";
+
+  [
+    "Artist: " + artist,
+    "Song: " + song,
+    "Eligible revenue: " + revenue.toFixed(2),
+    "Artist share (" + rate + "%): " + artistShare.toFixed(2),
+    "Platform share: " + platformShare.toFixed(2)
+  ].forEach(function(line) {
+    const p = document.createElement("p");
+    p.textContent = line;
+    result.appendChild(p);
+  });
+}
+</script>
+
+<style>
+#fair-advertiser-portal {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-advertiser-portal h2 {
+  color:#20e0a0;
+}
+.fair-ad-form {
+  background:#20263a;
+  padding:16px;
+  border-radius:12px;
+}
+#fair-advertiser-portal input,
+#fair-advertiser-portal select,
+#fair-advertiser-portal textarea {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:0;
+  border-radius:7px;
+  font-size:15px;
+}
+#fair-advertiser-portal button {
+  background:#20e0a0;
+  color:#101322;
+  border:0;
+  padding:13px 18px;
+  border-radius:7px;
+  font-weight:bold;
+  width:100%;
+}
+.fair-ad-info {
+  background:#20263a;
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+}
+#fairAdBookingResult {
+  overflow-wrap:anywhere;
+  line-height:1.7;
+}
+</style>
+
+<section id="fair-advertiser-portal">
+  <h2>📢 Advertise on FAIR MUSIC</h2>
+  <p>Promote your brand to music lovers and artists.</p>
+
+  <div class="fair-ad-form">
+    <h3>Advertiser Details</h3>
+
+    <input id="fairAdCompany"
+      type="text" placeholder="Company / Business Name">
+
+    <input id="fairAdEmail"
+      type="email" placeholder="Business Email">
+
+    <input id="fairAdPhone"
+      type="tel" placeholder="Phone Number">
+
+    <h3>Choose Advertisement</h3>
+
+    <select id="fairAdType">
+      <option value="">Select Ad Format</option>
+      <option>Homepage Banner</option>
+      <option>Image Advertisement</option>
+      <option>Video Advertisement</option>
+      <option>Audio Advertisement</option>
+    </select>
+
+    <select id="fairAdDuration">
+      <option value="">Select Campaign Duration</option>
+      <option>7 Days</option>
+      <option>14 Days</option>
+      <option>30 Days</option>
+      <option>Custom Campaign</option>
+    </select>
+
+    <select id="fairAdCurrency">
+      <option value="KES">Kenyan Shilling (KES)</option>
+      <option value="TZS">Tanzanian Shilling (TZS)</option>
+      <option value="USD">US Dollar (USD)</option>
+    </select>
+
+    <input id="fairAdBudget"
+      type="number" min="1"
+      placeholder="Your Advertising Budget">
+
+    <label>Upload your advertisement creative:</label>
+    <input id="fairAdCreative"
+      type="file"
+      accept="image/*,video/*,audio/*">
+
+    <textarea id="fairAdDescription"
+      placeholder="Describe your advertisement"></textarea>
+
+    <button type="button" onclick="fairCreateAdBooking()">
+      Submit Advertising Request
+    </button>
+
+    <div id="fairAdBookingResult"></div>
+  </div>
+
+  <div class="fair-ad-info">
+    <h3>🔄 How Your Advertisement Goes Live</h3>
+    <p>1. Submit your campaign details.</p>
+    <p>2. FAIR MUSIC reviews your advertisement.</p>
+    <p>3. Complete payment through the secure payment system.</p>
+    <p>4. Once payment is verified and the ad is approved, it can appear automatically in its selected homepage placement.</p>
+  </div>
+
+  <p style="font-size:12px;color:#aab2c3;">
+    Preview only: advertiser registration, file upload,
+    payment and automatic ad delivery require backend integration.
+  </p>
+</section>
+
+<script>
+function fairCreateAdBooking() {
+  const company = document.getElementById("fairAdCompany").value.trim();
+  const email = document.getElementById("fairAdEmail").value.trim();
+  const phone = document.getElementById("fairAdPhone").value.trim();
+  const type = document.getElementById("fairAdType").value;
+  const duration = document.getElementById("fairAdDuration").value;
+  const currency = document.getElementById("fairAdCurrency").value;
+  const budget = Number(document.getElementById("fairAdBudget").value);
+  const creative = document.getElementById("fairAdCreative").files[0];
+  const description = document.getElementById("fairAdDescription").value.trim();
+  const result = document.getElementById("fairAdBookingResult");
+
+  if (!company || !email || !phone || !type ||
+      !duration || !budget || budget <= 0 ||
+      !creative || !description) {
+    result.textContent = "Please complete all advertising fields.";
+    return;
+  }
+
+  result.textContent =
+    "Advertising request preview created for " + company +
+    ". Format: " + type +
+    ". Duration: " + duration +
+    ". Budget: " + currency + " " + budget +
+    ". Status: DEMO – NOT YET SUBMITTED TO SERVER.";
+}
+</script>
+
+<style>
+#fair-home-ads {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  margin-top:20px;
+  border-radius:15px;
+  font-family:Arial,sans-serif;
+}
+#fair-home-ads h2 {
+  color:#20e0a0;
+}
+.fair-home-ad-card {
+  background:#20263a;
+  padding:16px;
+  border-radius:12px;
+  margin:12px 0;
+  border:1px solid #39445c;
+}
+.fair-home-ad-card img,
+.fair-home-ad-card video {
+  width:100%;
+  max-height:260px;
+  object-fit:contain;
+  border-radius:8px;
+}
+.fair-ad-label {
+  color:#20e0a0;
+  font-size:12px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-home-ads">
+  <h2>📢 Sponsored Advertisements</h2>
+  <p>Discover brands and services supporting FAIR MUSIC.</p>
+
+  <div id="fairHomeAdList">
+    <div class="fair-home-ad-card">
+      <p class="fair-ad-label">ADVERTISEMENT</p>
+      <h3>Advertise Your Business Here</h3>
+      <p>Reach music lovers through FAIR MUSIC.</p>
+      <a href="#fair-advertiser-portal"
+         style="color:#20e0a0;">
+        Book an Advertising Space
+      </a>
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:#aab2c3;">
+    Approved advertisements will appear here after backend
+    and payment integration.
+  </p>
+</section>
+
+<style>
+#fair-ad-approval {
+  background:#101322;
+  color:white;
+  padding:22px 15px;
+  border-radius:15px;
+  margin-top:20px;
+  font-family:Arial,sans-serif;
+}
+#fair-ad-approval h2 {
+  color:#20e0a0;
+}
+.fair-approval-card {
+  background:#20263a;
+  padding:15px;
+  margin:12px 0;
+  border-radius:10px;
+}
+#fair-ad-approval input {
+  width:100%;
+  padding:11px;
+  margin:8px 0;
+  border-radius:7px;
+  border:0;
+}
+.fair-approval-buttons {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+#fair-ad-approval button {
+  padding:10px 14px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+}
+.fair-approve {
+  background:#20e0a0;
+  color:#101322;
+}
+.fair-reject {
+  background:#e05252;
+  color:white;
+}
+</style>
+
+<section id="fair-ad-approval">
+  <h2>🛡️ Owner Advertisement Approval</h2>
+  <p>Review advertising campaigns before publication.</p>
+
+  <div class="fair-approval-card">
+    <h3>Add Demo Advertisement</h3>
+    <input id="fairApprovalAdvertiser"
+      type="text" placeholder="Advertiser name">
+    <input id="fairApprovalTitle"
+      type="text" placeholder="Advertisement title">
+
+    <button class="fair-approve"
+      onclick="fairAddApprovalAd()">
+      Add Demo Request
+    </button>
+  </div>
+
+  <div class="fair-approval-card">
+    <h3>Advertisement Requests</h3>
+    <div id="fairApprovalList">
+      <p>No demo requests yet.</p>
+    </div>
+  </div>
+
+  <p style="color:#aab2c3;font-size:12px;">
+    Demo owner controls only. Real approval requires secure
+    owner authentication and server storage.
+  </p>
+</section>
+
+<script>
+const fairApprovalAds = [];
+
+function fairAddApprovalAd() {
+  const advertiser = document.getElementById("fairApprovalAdvertiser").value.trim();
+  const title = document.getElementById("fairApprovalTitle").value.trim();
+
+  if (!advertiser || !title) {
+    alert("Enter advertiser name and advertisement title.");
+    return;
+  }
+
+  fairApprovalAds.push({
+    advertiser: advertiser,
+    title: title,
+    status: "Pending"
+  });
+
+  document.getElementById("fairApprovalAdvertiser").value = "";
+  document.getElementById("fairApprovalTitle").value = "";
+
+  fairRenderApprovalAds();
+}
+
+function fairRenderApprovalAds() {
+  const list = document.getElementById("fairApprovalList");
+  list.innerHTML = "";
+
+  fairApprovalAds.forEach(function(ad, index) {
+    const card = document.createElement("div");
+    card.className = "fair-approval-card";
+
+    const heading = document.createElement("h4");
+    heading.textContent = ad.title;
+
+    const advertiser = document.createElement("p");
+    advertiser.textContent = "Advertiser: " + ad.advertiser;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + ad.status;
+
+    card.append(heading, advertiser, status);
+
+    if (ad.status === "Pending") {
+      const approve = document.createElement("button");
+      approve.className = "fair-approve";
+      approve.textContent = "Approve Demo";
+
+      approve.onclick = function() {
+        ad.status = "Approved (Demo)";
+        fairRenderApprovalAds();
+      };
+
+      const reject = document.createElement("button");
+      reject.className = "fair-reject";
+      reject.textContent = "Reject Demo";
+
+      reject.onclick = function() {
+        ad.status = "Rejected (Demo)";
+        fairRenderApprovalAds();
+      };
+
+      card.append(approve, reject);
+    }
+
+    list.appendChild(card);
+  });
+}
+</script>
+
+<style>
+#fair-ad-payment {
+  background:#101827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-ad-payment h2 {color:#20d9a0;}
+#fair-ad-payment input,
+#fair-ad-payment select {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:0;
+  border-radius:7px;
+  box-sizing:border-box;
+}
+#fair-ad-payment button {
+  background:#20d9a0;
+  color:#101827;
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  font-weight:bold;
+}
+#fairPaymentMessage {
+  margin-top:12px;
+  padding:10px;
+  background:#202d40;
+  border-radius:8px;
+}
+</style>
+
+<section id="fair-ad-payment">
+  <h2>💳 FAIR MUSIC – Advertiser Payments</h2>
+  <p>Choose your payment method for an advertising campaign.</p>
+
+  <label>Advertiser name</label>
+  <input id="fairPayName" type="text"
+    placeholder="Business or company name">
+
+  <label>Campaign reference</label>
+  <input id="fairPayReference" type="text"
+    placeholder="Enter campaign reference">
+
+  <label>Currency</label>
+  <select id="fairPayCurrency">
+    <option value="KES">KES – Kenya Shillings</option>
+    <option value="TZS">TZS – Tanzania Shillings</option>
+    <option value="USD">USD – US Dollars</option>
+  </select>
+
+  <label>Advertising budget</label>
+  <input id="fairPayAmount" type="number"
+    min="1" placeholder="Enter amount">
+
+  <label>Payment method</label>
+  <select id="fairPayMethod">
+    <option value="M-Pesa">M-Pesa</option>
+    <option value="Airtel Money">Airtel Money</option>
+    <option value="Card">Bank Card</option>
+  </select>
+
+  <button onclick="fairPreparePayment()">
+    Continue to Payment
+  </button>
+
+  <div id="fairPaymentMessage" aria-live="polite">
+    Payment status: Not started
+  </div>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Demo only. No money is collected and no payment is confirmed here.
+  </p>
+</section>
+
+<script>
+function fairPreparePayment() {
+  const name = document.getElementById("fairPayName").value.trim();
+  const reference = document.getElementById("fairPayReference").value.trim();
+  const currency = document.getElementById("fairPayCurrency").value;
+  const amount = Number(document.getElementById("fairPayAmount").value);
+  const method = document.getElementById("fairPayMethod").value;
+  const message = document.getElementById("fairPaymentMessage");
+
+  if (!name || !reference || !Number.isFinite(amount) || amount <= 0) {
+    message.textContent = "Please enter all details and a valid amount.";
+    return;
+  }
+
+  message.textContent =
+    "DEMO: Payment request prepared for " + name +
+    ". Amount: " + currency + " " + amount +
+    ". Method: " + method +
+    ". Reference: " + reference +
+    ". Real payment gateway is not connected yet.";
+}
+</script>
+
+<style>
+#fair-campaign-planner {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-campaign-planner h2 {
+  color:#20d9a0;
+}
+#fair-campaign-planner input,
+#fair-campaign-planner select {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin:8px 0 16px;
+  border:0;
+  border-radius:8px;
+}
+#fair-campaign-planner button {
+  background:#20d9a0;
+  color:#111827;
+  padding:12px 18px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+.fair-campaign-total {
+  background:#202d40;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+</style>
+
+<section id="fair-campaign-planner">
+  <h2>📢 Advertise on FAIR MUSIC</h2>
+  <p>Create your advertising campaign.</p>
+
+  <label>Advertisement format</label>
+  <select id="fairCampaignFormat">
+    <option value="Image">Image Advertisement</option>
+    <option value="Video">Video Advertisement</option>
+    <option value="Audio">Audio Advertisement</option>
+  </select>
+
+  <label>Campaign duration (days)</label>
+  <input id="fairCampaignDays"
+    type="number" min="1" value="3">
+
+  <label>Daily advertising budget</label>
+  <input id="fairCampaignDaily"
+    type="number" min="1" placeholder="Enter daily budget">
+
+  <label>Currency</label>
+  <select id="fairCampaignCurrency">
+    <option value="KES">KES</option>
+    <option value="TZS">TZS</option>
+    <option value="USD">USD</option>
+  </select>
+
+  <div class="fair-campaign-total">
+    <p>Campaign duration: <strong id="fairCampaignShowDays">3 days</strong></p>
+    <p>Total campaign budget:</p>
+    <h2 id="fairCampaignTotal">Enter your budget</h2>
+  </div>
+
+  <button onclick="fairCalculateCampaign()">
+    Calculate Campaign Budget
+  </button>
+
+  <p id="fairCampaignMessage" aria-live="polite"></p>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Budget calculator demo. No payment is collected or campaign submitted yet.
+  </p>
+</section>
+
+<script>
+function fairCalculateCampaign() {
+  const days = Number(document.getElementById("fairCampaignDays").value);
+  const daily = Number(document.getElementById("fairCampaignDaily").value);
+  const currency = document.getElementById("fairCampaignCurrency").value;
+  const format = document.getElementById("fairCampaignFormat").value;
+
+  const totalElement = document.getElementById("fairCampaignTotal");
+  const daysElement = document.getElementById("fairCampaignShowDays");
+  const message = document.getElementById("fairCampaignMessage");
+
+  if (!Number.isInteger(days) || days < 1 ||
+      !Number.isFinite(daily) || daily <= 0) {
+    message.textContent = "Please enter a valid number of days and daily budget.";
+    totalElement.textContent = "Invalid budget";
+    return;
+  }
+
+  const total = days * daily;
+
+  daysElement.textContent = days + (days === 1 ? " day" : " days");
+  totalElement.textContent =
+    currency + " " + total.toLocaleString();
+
+  message.textContent =
+    "Campaign preview: " + format +
+    " advertisement for " + days +
+    " days. Daily budget: " + currency + " " +
+    daily.toLocaleString() +
+    ". Total: " + currency + " " + total.toLocaleString() +
+    ". This is a demo calculation, not a payment confirmation.";
+}
+</script>
+
+<style>
+#fair-payment-options {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-payment-options h2 {
+  color:#20d9a0;
+}
+.fair-payment-choice {
+  background:#202d40;
+  padding:14px;
+  margin:10px 0;
+  border-radius:9px;
+}
+.fair-payment-choice label {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:bold;
+}
+#fair-payment-options button {
+  background:#20d9a0;
+  color:#111827;
+  padding:12px 18px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-payment-options">
+  <h2>💳 Choose Your Payment Method</h2>
+  <p>Select how you want to pay for your advertisement.</p>
+
+  <div class="fair-payment-choice">
+    <label>
+      <input type="radio" name="fairAdPayment" value="M-Pesa" checked>
+      M-Pesa
+    </label>
+  </div>
+
+  <div class="fair-payment-choice">
+    <label>
+      <input type="radio" name="fairAdPayment" value="Visa Card">
+      Visa Card
+    </label>
+  </div>
+
+  <div class="fair-payment-choice">
+    <label>
+      <input type="radio" name="fairAdPayment" value="Mastercard">
+      Mastercard
+    </label>
+  </div>
+
+  <div class="fair-payment-choice">
+    <label>
+      <input type="radio" name="fairAdPayment" value="Airtel Money">
+      Airtel Money
+    </label>
+  </div>
+
+  <button onclick="fairSelectPayment()">
+    Continue
+  </button>
+
+  <p id="fairPaymentChoiceMessage" aria-live="polite">
+    Choose your preferred payment method.
+  </p>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Demo selection only. Actual payment processing will be connected securely.
+  </p>
+</section>
+
+<script>
+function fairSelectPayment() {
+  const selected = document.querySelector(
+    'input[name="fairAdPayment"]:checked'
+  );
+
+  const message = document.getElementById(
+    "fairPaymentChoiceMessage"
+  );
+
+  if (!selected) {
+    message.textContent = "Please choose a payment method.";
+    return;
+  }
+
+  message.textContent =
+    "Selected payment method: " + selected.value +
+    ". Real payment gateway is not connected yet.";
+}
+</script>
+
+<style>
+#fair-ad-upload {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-ad-upload h2 {
+  color:#20d9a0;
+}
+#fair-ad-upload input,
+#fair-ad-upload textarea,
+#fair-ad-upload select {
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin:8px 0 15px;
+  border:0;
+  border-radius:8px;
+}
+#fairAdPreview {
+  background:#202d40;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+#fairAdPreview img,
+#fairAdPreview video {
+  width:100%;
+  max-height:260px;
+  object-fit:contain;
+  border-radius:8px;
+}
+#fair-ad-upload button {
+  background:#20d9a0;
+  color:#111827;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-ad-upload">
+  <h2>📢 Upload Your Advertisement</h2>
+  <p>Promote your business on FAIR MUSIC.</p>
+
+  <label>Business name</label>
+  <input id="fairAdBusinessName"
+    type="text" placeholder="Enter business name">
+
+  <label>Advertisement title</label>
+  <input id="fairAdUploadTitle"
+    type="text" placeholder="Enter advertisement title">
+
+  <label>Advertisement description</label>
+  <textarea id="fairAdDescription"
+    rows="3" placeholder="Describe your product or service"></textarea>
+
+  <label>Choose advertisement format</label>
+  <select id="fairAdUploadType">
+    <option value="image">Image advertisement</option>
+    <option value="video">Video advertisement</option>
+    <option value="audio">Audio advertisement</option>
+  </select>
+
+  <label>Upload your advertisement file</label>
+  <input id="fairAdCreative"
+    type="file"
+    accept="image/*,video/*,audio/*">
+
+  <button type="button" onclick="fairPreviewUploadedAd()">
+    Preview Advertisement
+  </button>
+
+  <div id="fairAdPreview" aria-live="polite">
+    <p>Your advertisement preview will appear here.</p>
+  </div>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Demo preview only. The file is not uploaded to a server or published.
+  </p>
+</section>
+
+<script>
+let fairAdPreviewUrl = null;
+
+function fairPreviewUploadedAd() {
+  const business = document.getElementById("fairAdBusinessName").value.trim();
+  const title = document.getElementById("fairAdUploadTitle").value.trim();
+  const description = document.getElementById("fairAdDescription").value.trim();
+  const type = document.getElementById("fairAdUploadType").value;
+  const file = document.getElementById("fairAdCreative").files[0];
+  const preview = document.getElementById("fairAdPreview");
+
+  if (!business || !title || !file) {
+    preview.textContent =
+      "Please enter your business name, title and select an advertisement file.";
+    return;
+  }
+
+  if (
+    (type === "image" && !file.type.startsWith("image/")) ||
+    (type === "video" && !file.type.startsWith("video/")) ||
+    (type === "audio" && !file.type.startsWith("audio/"))
+  ) {
+    preview.textContent = "Please choose a file matching the selected format.";
+    return;
+  }
+
+  if (fairAdPreviewUrl) {
+    URL.revokeObjectURL(fairAdPreviewUrl);
+  }
+
+  fairAdPreviewUrl = URL.createObjectURL(file);
+  preview.replaceChildren();
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const businessName = document.createElement("p");
+  businessName.textContent = "Business: " + business;
+
+  const details = document.createElement("p");
+  details.textContent = description;
+
+  const media = document.createElement(
+    type === "image" ? "img" : type
+  );
+  media.src = fairAdPreviewUrl;
+  media.controls = type !== "image";
+  media.alt = title;
+
+  const notice = document.createElement("p");
+  notice.textContent = "Preview only – not yet submitted or published.";
+
+  preview.append(heading, businessName, details, media, notice);
+}
+</script>
+
+<style>
+#fair-submit-campaign {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-submit-campaign h2 {
+  color:#20d9a0;
+}
+#fair-submit-campaign input,
+#fair-submit-campaign textarea {
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin:8px 0 14px;
+  border:0;
+  border-radius:8px;
+}
+#fair-submit-campaign button {
+  background:#20d9a0;
+  color:#111827;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.fair-submit-status {
+  background:#202d40;
+  padding:14px;
+  border-radius:9px;
+  margin-top:14px;
+}
+</style>
+
+<section id="fair-submit-campaign">
+  <h2>🚀 Submit Your Campaign</h2>
+  <p>Review your advertisement campaign details.</p>
+
+  <label>Business name</label>
+  <input id="fairSubmitBusiness"
+    type="text" placeholder="Business name">
+
+  <label>Campaign reference</label>
+  <input id="fairSubmitReference"
+    type="text" placeholder="Campaign reference">
+
+  <label>Additional campaign instructions</label>
+  <textarea id="fairSubmitInstructions"
+    rows="3" placeholder="Tell us where or how you want your advert displayed"></textarea>
+
+  <label>
+    <input id="fairSubmitAgreement"
+      type="checkbox" style="width:auto;">
+    I confirm that I own or have permission to use this advertisement.
+  </label>
+
+  <button type="button" onclick="fairSubmitCampaignDemo()">
+    Submit Campaign for Review
+  </button>
+
+  <div class="fair-submit-status"
+    id="fairSubmitStatus" aria-live="polite">
+    Campaign status: Not submitted
+  </div>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Demo only. This form does not send a campaign to the FAIR MUSIC server.
+  </p>
+</section>
+
+<script>
+function fairSubmitCampaignDemo() {
+  const business = document.getElementById("fairSubmitBusiness").value.trim();
+  const reference = document.getElementById("fairSubmitReference").value.trim();
+  const instructions = document.getElementById("fairSubmitInstructions").value.trim();
+  const agreement = document.getElementById("fairSubmitAgreement").checked;
+  const status = document.getElementById("fairSubmitStatus");
+
+  if (!business || !reference || !agreement) {
+    status.textContent =
+      "Please enter your business name, campaign reference and accept the declaration.";
+    return;
+  }
+
+  status.textContent =
+    "DEMO: Campaign details prepared for " + business +
+    ". Reference: " + reference +
+    ". Instructions: " + (instructions || "None") +
+    ". Status: Awaiting real server integration and review.";
+}
+</script>
+
+<style>
+#fair-advertiser-dashboard {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-advertiser-dashboard h2 {
+  color:#20d9a0;
+}
+.fair-ad-stat {
+  background:#202d40;
+  padding:15px;
+  border-radius:10px;
+  margin:10px 0;
+}
+.fair-ad-stat strong {
+  color:#20d9a0;
+}
+#fair-advertiser-dashboard button {
+  background:#20d9a0;
+  color:#111827;
+  padding:11px 16px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-advertiser-dashboard">
+  <h2>📊 My Advertising Dashboard</h2>
+  <p>Manage and monitor your advertising campaigns.</p>
+
+  <div class="fair-ad-stat">
+    <p>Total campaigns</p>
+    <strong id="fairDashCampaignCount">0</strong>
+  </div>
+
+  <div class="fair-ad-stat">
+    <p>Campaign budget (demo)</p>
+    <strong id="fairDashBudget">KES 0</strong>
+  </div>
+
+  <div class="fair-ad-stat">
+    <p>Advertisement views</p>
+    <strong id="fairDashViews">0</strong>
+  </div>
+
+  <div class="fair-ad-stat">
+    <h3>Campaign Status</h3>
+    <p id="fairDashStatus">No campaign data available yet.</p>
+  </div>
+
+  <button type="button" onclick="fairRefreshAdvertiserDashboard()">
+    Refresh Dashboard
+  </button>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Demo dashboard. Real campaign data and verified views require database integration.
+  </p>
+</section>
+
+<script>
+function fairRefreshAdvertiserDashboard() {
+  document.getElementById("fairDashCampaignCount").textContent = "0";
+  document.getElementById("fairDashBudget").textContent = "KES 0";
+  document.getElementById("fairDashViews").textContent = "0";
+  document.getElementById("fairDashStatus").textContent =
+    "No real campaigns connected yet. Campaign database integration is required.";
+}
+
+fairRefreshAdvertiserDashboard();
+</script>
+
+<style>
+#fair-owner-ad-revenue {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-owner-ad-revenue h2 {
+  color:#20d9a0;
+}
+.fair-owner-revenue-card {
+  background:#202d40;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.fair-owner-revenue-card strong {
+  color:#20d9a0;
+  font-size:21px;
+}
+#fair-owner-ad-revenue button {
+  background:#20d9a0;
+  color:#111827;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-owner-ad-revenue">
+  <h2>💰 FAIR MUSIC – Owner Revenue</h2>
+  <p>Advertising business overview.</p>
+
+  <div class="fair-owner-revenue-card">
+    <p>Confirmed advertising revenue</p>
+    <strong id="fairOwnerConfirmedRevenue">KES 0</strong>
+  </div>
+
+  <div class="fair-owner-revenue-card">
+    <p>Pending payments</p>
+    <strong id="fairOwnerPendingRevenue">KES 0</strong>
+  </div>
+
+  <div class="fair-owner-revenue-card">
+    <p>Approved campaigns</p>
+    <strong id="fairOwnerApprovedCampaigns">0</strong>
+  </div>
+
+  <div class="fair-owner-revenue-card">
+    <p>Total advertising campaigns</p>
+    <strong id="fairOwnerTotalCampaigns">0</strong>
+  </div>
+
+  <button type="button" onclick="fairRefreshOwnerRevenue()">
+    Refresh Revenue
+  </button>
+
+  <p id="fairOwnerRevenueNote" style="font-size:12px;color:#aab5c5;">
+    Demo dashboard. No real payments or revenue are connected yet.
+  </p>
+</section>
+
+<script>
+function fairRefreshOwnerRevenue() {
+  document.getElementById("fairOwnerConfirmedRevenue").textContent = "KES 0";
+  document.getElementById("fairOwnerPendingRevenue").textContent = "KES 0";
+  document.getElementById("fairOwnerApprovedCampaigns").textContent = "0";
+  document.getElementById("fairOwnerTotalCampaigns").textContent = "0";
+  document.getElementById("fairOwnerRevenueNote").textContent =
+    "Demo figures only. Real revenue will appear after secure payment and campaign database integration.";
+}
+
+fairRefreshOwnerRevenue();
+</script>
+
+<style>
+#fair-ad-analytics {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-ad-analytics h2 {
+  color:#20d9a0;
+}
+.fair-analytics-card {
+  background:#202d40;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.fair-analytics-card strong {
+  color:#20d9a0;
+  font-size:22px;
+}
+#fair-ad-analytics button {
+  background:#20d9a0;
+  color:#111827;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+
+<section id="fair-ad-analytics">
+  <h2>📈 Advertisement Analytics</h2>
+  <p>Track your campaign performance.</p>
+
+  <div class="fair-analytics-card">
+    <p>Advertisement impressions</p>
+    <strong id="fairAdImpressions">0</strong>
+  </div>
+
+  <div class="fair-analytics-card">
+    <p>Advertisement views</p>
+    <strong id="fairAdViews">0</strong>
+  </div>
+
+  <div class="fair-analytics-card">
+    <p>Advertisement clicks</p>
+    <strong id="fairAdClicks">0</strong>
+  </div>
+
+  <div class="fair-analytics-card">
+    <p>Click-through rate</p>
+    <strong id="fairAdCTR">0%</strong>
+  </div>
+
+  <button type="button" onclick="fairRefreshAnalytics()">
+    Refresh Analytics
+  </button>
+
+  <p id="fairAnalyticsNote" style="font-size:12px;color:#aab5c5;">
+    Demo statistics. Real audience activity requires server-side tracking.
+  </p>
+</section>
+
+<script>
+function fairRefreshAnalytics() {
+  document.getElementById("fairAdImpressions").textContent = "0";
+  document.getElementById("fairAdViews").textContent = "0";
+  document.getElementById("fairAdClicks").textContent = "0";
+  document.getElementById("fairAdCTR").textContent = "0%";
+
+  document.getElementById("fairAnalyticsNote").textContent =
+    "No verified advertising activity yet. These figures will connect to real campaign tracking after backend integration.";
+}
+
+fairRefreshAnalytics();
+</script>
+
+<style>
+#fair-ad-placement {
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+}
+#fair-ad-placement h2 {
+  color:#20d9a0;
+}
+.fair-placement-card {
+  background:#202d40;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.fair-placement-card strong {
+  color:#20d9a0;
+}
+</style>
+
+<section id="fair-ad-placement">
+  <h2>📢 FAIR MUSIC – Ad Placement</h2>
+  <p>Manage where advertisements can appear.</p>
+
+  <div class="fair-placement-card">
+    <h3>🏠 Home Page Advertisements</h3>
+    <p>Show approved advertisements on the Home page.</p>
+    <strong>Placement: Home</strong>
+  </div>
+
+  <div class="fair-placement-card">
+    <h3>🎵 Between Songs</h3>
+    <p>Show an advertisement between music tracks.</p>
+    <strong>Placement: Music Player</strong>
+  </div>
+
+  <div class="fair-placement-card">
+    <h3>⬇️ Download Advertisements</h3>
+    <p>Show advertisements during the music download experience.</p>
+    <strong>Placement: Download Section</strong>
+  </div>
+
+  <p style="font-size:12px;color:#aab5c5;">
+    Placement plan only. Live advertisement delivery requires approved
+    campaigns, payment verification and backend integration.
+  </p>
+</section>
+
+<style>
+#fair-five-second-ad {
+  background:#101827;
+  color:white;
+  padding:20px;
+  border-radius:14px;
+  margin:20px 0;
+  text-align:center;
+}
+#fair-five-second-ad h2 {
+  color:#20d9a0;
+}
+#fairAdCountdown {
+  font-size:35px;
+  font-weight:bold;
+  color:#20d9a0;
+}
+#fair-five-second-ad button {
+  background:#20d9a0;
+  color:#101827;
+  padding:12px 20px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+#fairAdDemoMessage {
+  margin-top:12px;
+  color:#b8c5d8;
+}
+</style>
+
+<section id="fair-five-second-ad">
+  <h2>🎵 FAIR MUSIC Sponsored Ad</h2>
+  <p>Experience how advertisements can appear between songs.</p>
+
+  <div id="fairAdCountdown">5</div>
+  <p id="fairAdDemoMessage">Demo advertisement experience</p>
+
+  <button type="button" onclick="fairStartFiveSecondAd()">
+    Preview 5-Second Ad
+  </button>
+</section>
+
+<script>
+let fairAdTimer = null;
+
+function fairStartFiveSecondAd() {
+  if (fairAdTimer) {
+    clearInterval(fairAdTimer);
+  }
+
+  let seconds = 5;
+  const countdown = document.getElementById("fairAdCountdown");
+  const message = document.getElementById("fairAdDemoMessage");
+
+  countdown.textContent = seconds;
+  message.textContent = "Sponsored advertisement preview is playing.";
+
+  fairAdTimer = setInterval(function() {
+    seconds--;
+    countdown.textContent = seconds;
+
+    if (seconds <= 0) {
+      clearInterval(fairAdTimer);
+      fairAdTimer = null;
+      countdown.textContent = "✓";
+      message.textContent =
+        "Advertisement preview complete. Continue listening to music.";
+    }
+  }, 1000);
+}
+
+// FAIR MUSIC - SUPABASE CONNECTION
+(async function () {
+  try {
+    const { createClient } = await import(
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    );
+
+    const FAIR_SUPABASE_URL =
+      "https://stserprjnstesxoicpym.supabase.co";
+
+    const FAIR_SUPABASE_KEY =
+      "sb_publishable_r5579004V_iqgAg3DJzwzg_l6ZPhsIg";
+
+    window.fairSupabase = createClient(
+      FAIR_SUPABASE_URL,
+      FAIR_SUPABASE_KEY
+    );
+
+    console.log("FAIR MUSIC: Supabase initialized successfully!");
+
+  } catch (error) {
+    console.error("FAIR MUSIC connection error:", error);
+  }
+})();
+</script>
+
 </body>
 </html>
