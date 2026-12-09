@@ -56,5 +56,108 @@ button {
 </div>
 <button>Explore Music</button>
 </main><script src="app.js"></script>
+<style>
+.music-section {
+  background: #101322;
+  color: white;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  border-radius: 15px;
+}
+.music-section h2 { color: #20e0a0; }
+.music-card {
+  background: #20263a;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+.music-section button {
+  background: #20e0a0;
+  color: #101322;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.music-section input {
+  display: block;
+  width: 95%;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 7px;
+}
+</style>
+
+<section class="music-section">
+  <h2>🎵 FAIR MUSIC</h2>
+  <p>Discover Music. Support Artists. Earn Fairly.</p>
+
+  <div class="music-card">
+    <h3>🎧 Music Library</h3>
+    <p>Listen to your favourite music.</p>
+    <div id="musicList">
+      <p>No songs uploaded yet.</p>
+    </div>
+  </div>
+
+  <div class="music-card">
+    <h3>🎤 Artist Upload</h3>
+    <p>Upload your original music.</p>
+    <input type="text" id="artistName"
+      placeholder="Artist name">
+
+    <input type="file" id="songFile"
+      accept="audio/*">
+
+    <button onclick="uploadSong()">
+      Upload Song
+    </button>
+  </div>
+
+  <div class="music-card">
+    <h3>💰 Artist Earnings</h3>
+    <p>Artists earn from their music plays.</p>
+    <p>Starting artist share: 30%</p>
+  </div>
+</section>
+
+<script>
+function uploadSong() {
+  const artist = document.getElementById("artistName").value;
+  const file = document.getElementById("songFile").files[0];
+
+  if (!artist || !file) {
+    alert("Enter artist name and select a song.");
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  const list = document.getElementById("musicList");
+
+  if (list.innerText === "No songs uploaded yet.") {
+    list.innerHTML = "";
+  }
+
+  const card = document.createElement("div");
+  card.className = "music-card";
+
+  const name = document.createElement("p");
+  name.textContent = file.name + " - " + artist;
+
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.src = url;
+  audio.style.width = "100%";
+
+  card.appendChild(name);
+  card.appendChild(audio);
+  list.appendChild(card);
+
+  alert("Song added to FAIR MUSIC!");
+}
+</script>
+
 </body>
 </html>
