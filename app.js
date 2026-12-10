@@ -160,4 +160,11 @@ document.addEventListener("DOMContentLoaded", async function () {
   } catch (error) {
     status.textContent = error.message;
   }
-});
+});SELECT
+  column_name,
+  is_nullable,
+  column_default
+FROM information_schema.columns
+WHERE table_schema = 'public'
+AND table_name = 'profiles'
+ORDER BY ordinal_position;
