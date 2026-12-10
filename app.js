@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         status.textContent = "Uploading your song...";
 
         const { error: storageError } = await supabase.storage
-          .from("fair music audio")
+          .from("Fair_Music_audio")
           .upload(filePath, file, {
             contentType: file.type,
             upsert: false
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (storageError) throw storageError;
 
         const { data: urlData } = supabase.storage
-          .from("fair music audio")
+          .from("Fair_Music_audio")
           .getPublicUrl(filePath);
 
         const { error: databaseError } = await supabase
