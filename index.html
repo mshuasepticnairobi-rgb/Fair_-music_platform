@@ -3616,6 +3616,124 @@ function fairStartFiveSecondAd() {
   }
 })();
 </script>
+<section class="card" id="fairAuth">
+  <h2>🎵 FAIR MUSIC ACCOUNT</h2>
+
+  <input
+    id="fairName"
+    type="text"
+    placeholder="Full name"
+  >
+
+  <input
+    id="fairEmail"
+    type="email"
+    placeholder="Email address"
+  >
+
+  <input
+    id="fairPassword"
+    type="password"
+    placeholder="Password (minimum 6 characters)"
+  >
+
+  <button id="fairSignup" type="button">
+    Create Account
+  </button>
+
+  <button id="fairLogin" type="button">
+    Login
+  </button>
+
+  <button id="fairLogout" type="button" hidden>
+    Logout
+  </button>
+
+  <p id="fairAuthStatus">
+    Create an account or login to FAIR MUSIC.
+  </p>
+</section>
+
+<script type="module">
+const waitForSupabase = async () => {
+  for (let i = 0; i < 30; i++) {
+    if (window.fairSupabase) return window.fairSupabase;
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+  throw new Error("Supabase connection not found.");
+};
+
+(async () => {
+  const status = document.getElementById("fairAuthStatus");
+  const signup = document.getElementById("fairSignup");
+  const login = document.getElementById("fairLogin");
+  const logout = document.getElementById("fairLogout");
+
+  try {
+    const supabase = await waitForSupabase();
+
+    signup.onclick = async () => {
+      const name = document.getElementById("fairName").value.trim();
+      const email = document.getElementById("fairEmail").value.trim();
+      const password = document.getElementById("fairPassword").value;
+
+      if (!name || !email || password.length < 6) {
+        status.textContent = "Enter your name, email and password (at least 6 characters).";
+        return;
+      }
+
+      status.textContent = "Creating account...";
+
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name }
+        }
+      });
+
+      status.textContent = error
+        ? error.message
+        : "Account created. Check your email if confirmation is required.";
+    };
+
+    login.onclick = async () => {
+      const email = document.getElementById("fairEmail").value.trim();
+      const password = document.getElementById("fairPassword").value;
+
+      status.textContent = "Logging in...";
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      status.textContent = error
+        ? error.message
+        : "Welcome to FAIR MUSIC! You are logged in.";
+    };
+
+    logout.onclick = async () => {
+      const { error } = await supabase.auth.signOut();
+      status.textContent = error ? error.message : "You have logged out.";
+    };
+
+    const { data } = await supabase.auth.getSession();
+
+    if (data.session) {
+      status.textContent = "Welcome back to FAIR MUSIC!";
+    }
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      logout.hidden = !session;
+    });
+
+  } catch (error) {
+    status.textContent = error.message;
+  }
+})();
+</script>
+
 
 </body>
 </html>
