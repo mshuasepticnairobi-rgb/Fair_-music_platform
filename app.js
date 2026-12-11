@@ -466,7 +466,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const shortsCaption = document.createElement("input");
     shortsCaption.type = "text";
-    shortsCaption.placeholder = "Andika maelezo ya video";
+    shortsCaption.placeholder = "Write a video caption";
 
     const shortsFile = document.createElement("input");
     shortsFile.type = "file";
@@ -515,8 +515,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
       }
 
-      shortsStatus.textContent =
-        "FAIR MUSIC Shorts videos";
+      shortsStatus.textContent = "FAIR MUSIC Shorts videos";
 
       // LOAD COMMENTS FOR EACH VIDEO
       async function loadComments(shortId, commentsList) {
@@ -537,7 +536,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         commentsList.innerHTML = "";
 
         if (!comments || comments.length === 0) {
-          commentsList.textContent = "Hakuna maoni bado.";
+          commentsList.textContent = "No comments yet.";
           return;
         }
 
@@ -571,7 +570,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         const commentsList = document.createElement("div");
 
         const commentInput = document.createElement("textarea");
-        commentInput.placeholder = "Andika comment yako...";
+        commentInput.placeholder = "Write your comment...";
         commentInput.maxLength = 1000;
         commentInput.style.width = "100%";
 
@@ -586,13 +585,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
           if (!comment) {
             commentStatus.textContent =
-              "Andika comment kwanza.";
+              "Please write a comment first.";
             return;
           }
 
           try {
             commentButton.disabled = true;
-            commentStatus.textContent = "Inatuma comment...";
+            commentStatus.textContent = "Sending comment...";
 
             const { data: userData, error: userError } =
               await supabase.auth.getUser();
@@ -600,7 +599,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (userError) throw userError;
 
             if (!userData.user) {
-              throw new Error("Login kwanza ili kutoa comment.");
+              throw new Error("Please login to leave a comment.");
             }
 
             const { error: saveError } = await supabase
@@ -615,7 +614,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             commentInput.value = "";
             commentStatus.textContent =
-              "Comment imetumwa vizuri!";
+              "Comment sent successfully!";
 
             await loadComments(video.id, commentsList);
 
@@ -652,18 +651,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       if (!file) {
         shortsStatus.textContent =
-          "Chagua video kwanza.";
+          "Please select a video first.";
         return;
       }
 
       if (!file.type.startsWith("video/")) {
         shortsStatus.textContent =
-          "Tafadhali chagua video.";
+          "Please select a valid video file.";
         return;
       }
 
       shortsUpload.disabled = true;
-      shortsStatus.textContent = "Inapakia video...";
+      shortsStatus.textContent = "Uploading video...";
 
       try {
         const { data: userData, error: userError } =
@@ -672,7 +671,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (userError) throw userError;
 
         if (!userData.user) {
-          throw new Error("Login kwanza.");
+          throw new Error("Please login first.");
         }
 
         const safeName =
@@ -706,7 +705,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (saveError) throw saveError;
 
         shortsStatus.textContent =
-          "Video imepakiwa vizuri! 🎉";
+          "Video uploaded successfully! 🎉";
 
         shortsCaption.value = "";
         shortsFile.value = "";
