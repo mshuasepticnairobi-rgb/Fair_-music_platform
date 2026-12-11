@@ -408,7 +408,130 @@ card.append(heading, category, audio, downloadBtn););
       }
     });
 
-    await loadSongs();
+   
+    // FAIR MUSIC SHORTS
+    const shortsSection = document.createElement("section");
+    shortsSection.className = "card";
+
+    const shortsTitle = document.createElement("h2");
+    shortsTitle.textContent = "🎬 FAIR MUSIC SHORTS";
+
+    const shortsCaption = document.createElement("input");
+    shortsCaption.type = "text";
+    shortsCaption.placeholder = "Andika maelezo ya video";
+
+    const shortsFile = document.createElement("input");
+    shortsFile.type = "file";
+    shortsFile.accept = "video/*";
+
+    const shortsUpload = document.createElement("button");
+    shortsUpload.textContent = "Upload Short Video";
+
+    const shortsStatus = document.createElement("p");
+    const shortsList = document.createElement("div");
+
+    shortsSection.append(
+      shortsTitle,
+      shortsCaption,
+      shortsFile,
+      shortsUpload,
+      shortsStatus,
+      shortsList
+    );
+
+    main.appendChild(shortsSection);
+
+    async function loadShortVideos() {
+      shortsList.innerHTML = "";
+
+      const { data, error } = await supabase
+        .from("short_videos")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        shortsStatus.textContent = error.message;
+        return;
+      }
+
+      data.forEach((video) => {
+        const card = document.createElement("div");
+        const caption = document.createElement("p");
+        caption.textContent = video.caption || "FAIR MUSIC SHORT";
+
+        const player = document.createElement("video");
+        player.src = video.video_url;
+        player.controls = true;
+        player.playsInline = true;
+        player.style.width = "100%";
+        player.style.maxHeight = "450px";
+
+        card.append(caption, player);
+        shortsList.appendChild(card);
+      });
+    }
+
+    shortsUpload.addEventListener("click", async () => {
+      const file = shortsFile.files[0];
+
+      if (!file) {
+        shortsStatus.textContent = "Chagua video kwanza.";
+        return;
+      }
+
+      if (!file.type.startsWith("video/")) {
+        shortsStatus.textContent = "Tafadhali chagua video.";
+        return;
+      }
+
+      shortsUpload.disabled = true;
+      shortsStatus.textContent = "Inapakia video...";
+
+      try {
+        const { data: userData, error: userError } =
+          await supabase.auth.getUser();
+
+        if (userError) throw userError;
+        if (!userData.user) throw new Error("Login kwanza.");
+
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const filePath =
+          userData.user.id + "/" + Date.now() + "-" + safeName;
+
+        const { error: uploadError } = await supabase.storage
+          .from("Fair_Music_video")
+          .upload(filePath, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabase.storage
+          .from("Fair_Music_video")
+          .getPublicUrl(filePath);
+
+        const { error: saveError } = await supabase
+          .from("short_videos")
+          .insert({
+            user_id: userData.user.id,
+            caption: shortsCaption.value,
+            video_url: urlData.publicUrl
+          });
+
+        if (saveError) throw saveError;
+
+        shortsStatus.textContent = "Video imepakiwa vizuri! 🎉";
+        shortsCaption.value = "";
+        shortsFile.value = "";
+        await loadShortVideos();
+
+      } catch (error) {
+        shortsStatus.textContent = "Upload error: " + error.message;
+      } finally {
+        shortsUpload.disabled = false;
+      }
+    });
+
+    await loadShortVideos();
+ await loadSongs();
 
   } catch (error) {
     status.textContent = error.message;
