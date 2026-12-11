@@ -319,7 +319,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         audio.src = song.audio_url;
         audio.style.width = "100%";
 
-        card.append(heading, category, audio);
+      const downloadBtn = document.createElement("a");
+downloadBtn.href = song.audio_url;
+downloadBtn.download = song.title + ".mp3";
+downloadBtn.textContent = "⬇️ Download Song";
+downloadBtn.style.display = "block";
+downloadBtn.style.marginTop = "10px";
+
+card.append(heading, category, audio, downloadBtn););
         songList.appendChild(card);
       });
     }
