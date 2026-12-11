@@ -492,6 +492,42 @@ document.addEventListener("DOMContentLoaded", async function () {
     main.appendChild(shortsSection);
 
     // =====================================
+    // LOAD SHORTS LIKES
+    // =====================================
+
+    async function loadLikes(shortId, likesCount, likeButton) {
+      const { data: likes, error } = await supabase
+        .from("short_likes")
+        .select("user_id")
+        .eq("short_id", shortId);
+
+      if (error) {
+        likesCount.textContent = "Likes unavailable";
+        return false;
+      }
+
+      const { data: userData } = await supabase.auth.getUser();
+      const currentUser = userData.user;
+
+      const totalLikes = likes ? likes.length : 0;
+
+      const alreadyLiked = currentUser && likes
+        ? likes.some(item => item.user_id === currentUser.id)
+        : false;
+
+      likesCount.textContent =
+        "❤️ " + totalLikes + " Likes";
+
+      likeButton.textContent = alreadyLiked
+        ? "❤️ Unlike"
+        : "🤍 Like";
+
+      likeButton.dataset.liked = alreadyLiked ? "true" : "false";
+
+      return true;
+    }
+
+    // =====================================
     // LOAD SHORT VIDEOS AND COMMENTS
     // =====================================
 
@@ -517,7 +553,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       shortsStatus.textContent = "FAIR MUSIC Shorts videos";
 
+      // =====================================
       // LOAD COMMENTS FOR EACH VIDEO
+      // =====================================
+
       async function loadComments(shortId, commentsList) {
         commentsList.textContent = "Loading comments...";
 
@@ -547,6 +586,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
       }
 
+      // =====================================
+      // CREATE EACH SHORT VIDEO CARD
+      // =====================================
+
       data.forEach(video => {
         const card = document.createElement("div");
         card.className = "card";
@@ -563,7 +606,127 @@ document.addEventListener("DOMContentLoaded", async function () {
         player.style.width = "100%";
         player.style.maxHeight = "450px";
 
+        // =====================================
+        // LIKE BUTTON AND COUNT
+        // =====================================
+
+        const likeArea = document.createElement("div");
+        likeArea.style.display = "flex";
+        likeArea.style.alignItems = "center";
+        likeArea.style.gap = "12px";
+        likeArea.style.flexWrap = "wrap";
+        likeArea.style.marginTop = "12px";
+
+        const likeButton = document.createElement("button");
+        likeButton.textContent = "🤍 Like";
+
+        const likesCount = document.createElement("span");
+        likesCount.textContent = "Loading likes...";
+
+        const likeStatus = document.createElement("p");
+
+        likeButton.addEventListener("click", async function () {
+          try {
+            likeButton.disabled = true;
+            likeStatus.textContent = "Updating like...";
+
+            const { data: userData, error: userError } =
+              await supabase.auth.getUser();
+
+            if (userError) throw userError;
+
+            if (!userData.user) {
+              throw new Error("Please login to like this video.");
+            }
+
+            const userId = userData.user.id;
+            const isLiked = likeButton.dataset.liked === "true";
+
+            if (isLiked) {
+              const { error: deleteError } = await supabase
+                .from("short_likes")
+                .delete()
+                .eq("short_id", video.id)
+                .eq("user_id", userId);
+
+              if (deleteError) throw deleteError;
+
+              likeStatus.textContent = "Like removed.";
+            } else {
+              const { error: insertError } = await supabase
+                .from("short_likes")
+                .insert({
+                  short_id: video.id,
+                  user_id: userId
+                });
+
+              if (insertError) throw insertError;
+
+              likeStatus.textContent = "You liked this video! ❤️";
+            }
+
+            await loadLikes(video.id, likesCount, likeButton);
+
+          } catch (error) {
+            likeStatus.textContent =
+              "Like error: " + error.message;
+          } finally {
+            likeButton.disabled = false;
+          }
+        });
+
+        // =====================================
+        // SHARE BUTTON
+        // =====================================
+
+        const shareButton = document.createElement("button");
+        shareButton.textContent = "🔗 Share";
+
+        const shareStatus = document.createElement("p");
+
+        shareButton.addEventListener("click", async function () {
+          try {
+            const shareText =
+              (video.caption || "Watch this FAIR MUSIC Short!") +
+              "\n\nWatch on FAIR MUSIC: " + SITE_URL +
+              "\n\nVideo: " + video.video_url;
+
+            if (navigator.share) {
+              await navigator.share({
+                title: "FAIR MUSIC SHORTS",
+                text: shareText,
+                url: SITE_URL
+              });
+
+              shareStatus.textContent = "Share menu opened.";
+            } else if (navigator.clipboard &&
+                       navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareText);
+
+              shareStatus.textContent =
+                "Share link copied. You can paste it into WhatsApp.";
+            } else {
+              window.prompt("Copy this FAIR MUSIC share link:", shareText);
+              shareStatus.textContent =
+                "Copy the link and share it.";
+            }
+
+          } catch (error) {
+            if (error.name === "AbortError") {
+              shareStatus.textContent = "Sharing cancelled.";
+            } else {
+              shareStatus.textContent =
+                "Share error: " + error.message;
+            }
+          }
+        });
+
+        likeArea.append(likeButton, likesCount, shareButton);
+
+        // =====================================
         // COMMENTS AREA
+        // =====================================
+
         const commentsTitle = document.createElement("h3");
         commentsTitle.textContent = "💬 Comments";
 
@@ -579,7 +742,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const commentStatus = document.createElement("p");
 
+        // =====================================
         // SEND COMMENT
+        // =====================================
+
         commentButton.addEventListener("click", async function () {
           const comment = commentInput.value.trim();
 
@@ -626,9 +792,16 @@ document.addEventListener("DOMContentLoaded", async function () {
           }
         });
 
+        // =====================================
+        // ADD ALL SHORTS ELEMENTS
+        // =====================================
+
         card.append(
           caption,
           player,
+          likeArea,
+          likeStatus,
+          shareStatus,
           commentsTitle,
           commentsList,
           commentInput,
@@ -638,6 +811,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         shortsList.appendChild(card);
 
+        loadLikes(video.id, likesCount, likeButton);
         loadComments(video.id, commentsList);
       });
     }
