@@ -3,8 +3,30 @@ document.addEventListener("DOMContentLoaded", async function () {
   const main = document.querySelector("main");
   if (!main) return;
 
+  // ACCOUNT SECTION
+  const authSection = document.createElement("section");
+  authSection.className = "card";
+
+  authSection.innerHTML = `
+    <h2>👤 FAIR MUSIC ACCOUNT</h2>
+
+    <input type="text" id="fullName" placeholder="Full name">
+    <input type="email" id="authEmail" placeholder="Email address">
+    <input type="password" id="authPassword" placeholder="Password">
+
+    <button id="signUpBtn">Create Account</button>
+    <button id="loginBtn">Login</button>
+    <button id="logoutBtn">Logout</button>
+
+    <p id="authStatus">Create an account or login.</p>
+  `;
+
+  main.appendChild(authSection);
+
+  // MUSIC SECTION
   const section = document.createElement("section");
   section.className = "card";
+
   section.innerHTML = `
     <h2>🎵 FAIR MUSIC PLAYER</h2>
     <p>Upload and share your music with the world.</p>
@@ -29,6 +51,14 @@ document.addEventListener("DOMContentLoaded", async function () {
   const status = document.getElementById("musicStatus");
   const songList = document.getElementById("songList");
 
+  const fullName = document.getElementById("fullName");
+  const authEmail = document.getElementById("authEmail");
+  const authPassword = document.getElementById("authPassword");
+  const signUpBtn = document.getElementById("signUpBtn");
+  const loginBtn = document.getElementById("loginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const authStatus = document.getElementById("authStatus");
+
   let supabase;
 
   try {
@@ -46,6 +76,104 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     status.textContent = "FAIR MUSIC connected.";
 
+    // SIGN UP
+    signUpBtn.addEventListener("click", async function () {
+      try {
+        const name = fullName.value.trim();
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+
+        if (!name || !email || !password) {
+          authStatus.textContent = "Please fill in all fields.";
+          return;
+        }
+
+        if (password.length < 6) {
+          authStatus.textContent = "Password must have at least 6 characters.";
+          return;
+        }
+
+        signUpBtn.disabled = true;
+        authStatus.textContent = "Creating your account...";
+
+        const { data, error } = await supabase.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: name
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          authStatus.textContent = "Account created successfully! Welcome to FAIR MUSIC.";
+        } else {
+          authStatus.textContent = "Account created. Please check your email to confirm your account.";
+        }
+
+      } catch (error) {
+        authStatus.textContent = "Sign up error: " + error.message;
+      } finally {
+        signUpBtn.disabled = false;
+      }
+    });
+
+    // LOGIN
+    loginBtn.addEventListener("click", async function () {
+      try {
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+
+        if (!email || !password) {
+          authStatus.textContent = "Enter your email and password.";
+          return;
+        }
+
+        loginBtn.disabled = true;
+        authStatus.textContent = "Logging in...";
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) throw error;
+
+        authStatus.textContent =
+          "Welcome back, " + (data.user.email || "FAIR MUSIC user") + "!";
+
+      } catch (error) {
+        authStatus.textContent = "Login error: " + error.message;
+      } finally {
+        loginBtn.disabled = false;
+      }
+    });
+
+    // LOGOUT
+    logoutBtn.addEventListener("click", async function () {
+      try {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) throw error;
+
+        authStatus.textContent = "You have logged out successfully.";
+      } catch (error) {
+        authStatus.textContent = "Logout error: " + error.message;
+      }
+    });
+
+    // CHECK CURRENT LOGIN
+    const { data: sessionData } = await supabase.auth.getSession();
+
+    if (sessionData.session) {
+      authStatus.textContent =
+        "Logged in as " + sessionData.session.user.email;
+    }
+
+    // LOAD SONGS
     async function loadSongs() {
       songList.innerHTML = "Loading songs...";
 
@@ -86,6 +214,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       });
     }
 
+    // UPLOAD SONG
     button.addEventListener("click", async function () {
       try {
         const { data: authData, error: authError } =
@@ -142,6 +271,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (databaseError) throw databaseError;
 
         status.textContent = "Song uploaded successfully! 🎉";
+
         upload.value = "";
         title.value = "";
         genre.value = "";
@@ -160,11 +290,4 @@ document.addEventListener("DOMContentLoaded", async function () {
   } catch (error) {
     status.textContent = error.message;
   }
-});SELECT
-  column_name,
-  is_nullable,
-  column_default
-FROM information_schema.columns
-WHERE table_schema = 'public'
-AND table_name = 'profiles'
-ORDER BY ordinal_position;
+});
