@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", async function () {
   const main = document.querySelector("main");
   if (!main) return;
 
+  const SITE_URL =
+    "https://mshuasepticnairobi-rgb.github.io/Fair_-music_platform/";
+
   // ACCOUNT SECTION
   const authSection = document.createElement("section");
   authSection.className = "card";
@@ -16,7 +19,15 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     <button id="signUpBtn">Create Account</button>
     <button id="loginBtn">Login</button>
+    <button id="forgotBtn">Forgot Password?</button>
     <button id="logoutBtn">Logout</button>
+
+    <div id="resetSection" style="display:none;">
+      <h3>🔐 Reset Your Password</h3>
+      <input type="password" id="newPassword"
+        placeholder="New password (minimum 6 characters)">
+      <button id="updatePasswordBtn">Save New Password</button>
+    </div>
 
     <p id="authStatus">Create an account or login.</p>
   `;
@@ -47,7 +58,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   const upload = document.getElementById("musicUpload");
   const title = document.getElementById("songTitle");
   const genre = document.getElementById("songGenre");
-  const button = document.getElementById("uploadSong");
+  const uploadBtn = document.getElementById("uploadSong");
   const status = document.getElementById("musicStatus");
   const songList = document.getElementById("songList");
 
@@ -56,12 +67,19 @@ document.addEventListener("DOMContentLoaded", async function () {
   const authPassword = document.getElementById("authPassword");
   const signUpBtn = document.getElementById("signUpBtn");
   const loginBtn = document.getElementById("loginBtn");
+  const forgotBtn = document.getElementById("forgotBtn");
   const logoutBtn = document.getElementById("logoutBtn");
   const authStatus = document.getElementById("authStatus");
+
+  const resetSection = document.getElementById("resetSection");
+  const newPassword = document.getElementById("newPassword");
+  const updatePasswordBtn =
+    document.getElementById("updatePasswordBtn");
 
   let supabase;
 
   try {
+    // CONNECT TO SUPABASE
     for (let i = 0; i < 40; i++) {
       if (window.fairSupabase) {
         supabase = window.fairSupabase;
@@ -76,6 +94,25 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     status.textContent = "FAIR MUSIC connected.";
 
+    // CHECK AUTHENTICATION EVENTS
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        resetSection.style.display = "block";
+        authStatus.textContent =
+          "Enter your new password below.";
+      }
+
+      if (event === "SIGNED_IN" && session) {
+        authStatus.textContent =
+          "Welcome to FAIR MUSIC: " + session.user.email;
+      }
+
+      if (event === "SIGNED_OUT") {
+        authStatus.textContent =
+          "You have logged out successfully.";
+      }
+    });
+
     // SIGN UP
     signUpBtn.addEventListener("click", async function () {
       try {
@@ -89,7 +126,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         if (password.length < 6) {
-          authStatus.textContent = "Password must have at least 6 characters.";
+          authStatus.textContent =
+            "Password must have at least 6 characters.";
           return;
         }
 
@@ -97,22 +135,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         authStatus.textContent = "Creating your account...";
 
         const { data, error } = await supabase.auth.signUp({
-          email: email,
-          password: password,
+          email,
+          password,
           options: {
-            data: {
-              full_name: name
-            }
+            data: { full_name: name },
+            emailRedirectTo: SITE_URL
           }
         });
 
         if (error) throw error;
 
-        if (data.session) {
-          authStatus.textContent = "Account created successfully! Welcome to FAIR MUSIC.";
-        } else {
-          authStatus.textContent = "Account created. Please check your email to confirm your account.";
-        }
+        authStatus.textContent = data.session
+          ? "Account created successfully! Welcome to FAIR MUSIC."
+          : "Account created. Please check your email to confirm your account.";
 
       } catch (error) {
         authStatus.textContent = "Sign up error: " + error.message;
@@ -135,15 +170,16 @@ document.addEventListener("DOMContentLoaded", async function () {
         loginBtn.disabled = true;
         authStatus.textContent = "Logging in...";
 
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
+        const { data, error } =
+          await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
 
         if (error) throw error;
 
         authStatus.textContent =
-          "Welcome back, " + (data.user.email || "FAIR MUSIC user") + "!";
+          "Welcome back, " + data.user.email + "!";
 
       } catch (error) {
         authStatus.textContent = "Login error: " + error.message;
@@ -152,21 +188,95 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     });
 
+    // FORGOT PASSWORD
+    forgotBtn.addEventListener("click", async function () {
+      try {
+        const email = authEmail.value.trim();
+
+        if (!email) {
+          authStatus.textContent =
+            "Enter your email address first.";
+          return;
+        }
+
+        forgotBtn.disabled = true;
+        authStatus.textContent =
+          "Sending password recovery email...";
+
+        const { error } =
+          await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: SITE_URL
+          });
+
+        if (error) throw error;
+
+        authStatus.textContent =
+          "Recovery email sent. Check your inbox.";
+
+      } catch (error) {
+        authStatus.textContent =
+          "Recovery error: " + error.message;
+      } finally {
+        forgotBtn.disabled = false;
+      }
+    });
+
+    // UPDATE PASSWORD
+    updatePasswordBtn.addEventListener("click", async function () {
+      try {
+        const password = newPassword.value;
+
+        if (password.length < 6) {
+          authStatus.textContent =
+            "New password must have at least 6 characters.";
+          return;
+        }
+
+        updatePasswordBtn.disabled = true;
+        authStatus.textContent = "Updating your password...";
+
+        const { data, error } = await supabase.auth.updateUser({
+          password: password
+        });
+
+        if (error) throw error;
+
+        authStatus.textContent =
+          "Password updated successfully! You can now login.";
+
+        resetSection.style.display = "none";
+        newPassword.value = "";
+        authPassword.value = "";
+
+        await supabase.auth.signOut();
+
+      } catch (error) {
+        authStatus.textContent =
+          "Password update error: " + error.message;
+      } finally {
+        updatePasswordBtn.disabled = false;
+      }
+    });
+
     // LOGOUT
     logoutBtn.addEventListener("click", async function () {
       try {
         const { error } = await supabase.auth.signOut();
-
         if (error) throw error;
 
-        authStatus.textContent = "You have logged out successfully.";
+        authStatus.textContent =
+          "You have logged out successfully.";
+
       } catch (error) {
         authStatus.textContent = "Logout error: " + error.message;
       }
     });
 
     // CHECK CURRENT LOGIN
-    const { data: sessionData } = await supabase.auth.getSession();
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
 
     if (sessionData.session) {
       authStatus.textContent =
@@ -175,7 +285,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     // LOAD SONGS
     async function loadSongs() {
-      songList.innerHTML = "Loading songs...";
+      songList.textContent = "Loading songs...";
 
       const { data, error } = await supabase
         .from("songs")
@@ -215,7 +325,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // UPLOAD SONG
-    button.addEventListener("click", async function () {
+    uploadBtn.addEventListener("click", async function () {
       try {
         const { data: authData, error: authError } =
           await supabase.auth.getUser();
@@ -229,7 +339,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         const songName = title.value.trim();
 
         if (!file || !songName) {
-          status.textContent = "Choose a song and enter its title.";
+          status.textContent =
+            "Choose a song and enter its title.";
           return;
         }
 
@@ -239,10 +350,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         const user = authData.user;
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const filePath = `${user.id}/${Date.now()}-${safeName}`;
+        const safeName =
+          file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
 
-        button.disabled = true;
+        const filePath =
+          `${user.id}/${Date.now()}-${safeName}`;
+
+        uploadBtn.disabled = true;
         status.textContent = "Uploading your song...";
 
         const { error: storageError } = await supabase.storage
@@ -270,7 +384,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (databaseError) throw databaseError;
 
-        status.textContent = "Song uploaded successfully! 🎉";
+        status.textContent =
+          "Song uploaded successfully! 🎉";
 
         upload.value = "";
         title.value = "";
@@ -279,9 +394,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         await loadSongs();
 
       } catch (error) {
-        status.textContent = "Upload error: " + error.message;
+        status.textContent =
+          "Upload error: " + error.message;
       } finally {
-        button.disabled = false;
+        uploadBtn.disabled = false;
       }
     });
 
@@ -289,5 +405,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   } catch (error) {
     status.textContent = error.message;
+    authStatus.textContent = error.message;
   }
 });
