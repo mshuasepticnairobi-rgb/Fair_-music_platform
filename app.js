@@ -7,19 +7,183 @@ document.addEventListener("DOMContentLoaded", async function () {
     "https://mshuasepticnairobi-rgb.github.io/Fair_-music_platform/";
 
   // =====================================
-  // FAIR MUSIC ACCOUNT SECTION
+  // FAIR MUSIC DESIGN
+  // =====================================
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .fair-section {
+      background: #101010;
+      color: #fff;
+      border: 1px solid #292929;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+
+    .fair-section h2 {
+      color: #d8b34a;
+    }
+
+    .fair-section input,
+    .fair-section textarea {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #444;
+      border-radius: 9px;
+      background: #202020;
+      color: white;
+    }
+
+    .fair-section button {
+      background: #d8b34a;
+      color: #111;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 15px;
+      margin: 5px 4px 5px 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .fair-section button:disabled {
+      opacity: .5;
+    }
+
+    .fair-song-card {
+      background: #1b1b1b;
+      border-radius: 12px;
+      padding: 13px;
+      margin: 12px 0;
+    }
+
+    .fair-song-card audio {
+      width: 100%;
+    }
+
+    .fair-shorts-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .fair-short-card {
+      background: #080808;
+      color: white;
+      border: 1px solid #292929;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .fair-short-stage {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      height: min(75vh, 680px);
+      min-height: 430px;
+      margin: auto;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .fair-short-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .fair-short-caption {
+      position: absolute;
+      left: 12px;
+      right: 85px;
+      bottom: 15px;
+      z-index: 2;
+      color: white;
+      font-weight: bold;
+      text-shadow: 0 2px 5px #000;
+      overflow-wrap: anywhere;
+    }
+
+    .fair-short-actions {
+      position: absolute;
+      right: 10px;
+      bottom: 65px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fair-short-actions button {
+      width: 53px;
+      min-height: 48px;
+      border-radius: 50%;
+      padding: 7px;
+      margin: 0;
+      background: rgba(35,35,35,.85);
+      color: white;
+      border: 1px solid #777;
+      font-size: 19px;
+    }
+
+    .fair-short-actions span {
+      color: white;
+      font-size: 12px;
+      text-shadow: 0 1px 4px black;
+    }
+
+    .fair-short-comments {
+      padding: 13px;
+      background: #151515;
+    }
+
+    .fair-short-comments h3 {
+      color: #d8b34a;
+    }
+
+    .fair-comment-list {
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .fair-comment-list p {
+      border-bottom: 1px solid #333;
+      padding: 7px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .fair-status {
+      color: #d8b34a;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .fair-short-stage {
+        height: 70vh;
+        min-height: 400px;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // =====================================
+  // ACCOUNT SECTION
   // =====================================
 
   const authSection = document.createElement("section");
-  authSection.className = "card";
+  authSection.className = "fair-section";
 
   authSection.innerHTML = `
     <h2>👤 FAIR MUSIC ACCOUNT</h2>
-
     <input type="text" id="fullName" placeholder="Full name">
     <input type="email" id="authEmail" placeholder="Email address">
     <input type="password" id="authPassword" placeholder="Password">
-
     <button id="signUpBtn">Create Account</button>
     <button id="loginBtn">Login</button>
     <button id="forgotBtn">Forgot Password?</button>
@@ -31,62 +195,56 @@ document.addEventListener("DOMContentLoaded", async function () {
         placeholder="New password (minimum 6 characters)">
       <button id="updatePasswordBtn">Save New Password</button>
     </div>
-
     <p id="authStatus">Create an account or login.</p>
   `;
-
   main.appendChild(authSection);
 
   // =====================================
-  // FAIR MUSIC AUDIO SECTION
+  // AUDIO SECTION
   // =====================================
 
-  const section = document.createElement("section");
-  section.className = "card";
+  const audioSection = document.createElement("section");
+  audioSection.className = "fair-section";
 
-  section.innerHTML = `
+  audioSection.innerHTML = `
     <h2>🎵 FAIR MUSIC PLAYER</h2>
     <p>Upload and share your music with the world.</p>
-
     <input type="file" id="musicUpload" accept="audio/*">
     <input type="text" id="songTitle" placeholder="Song title">
     <input type="text" id="songGenre" placeholder="Music genre">
-
     <button id="uploadSong">Upload Song</button>
-    <p id="musicStatus">Connecting to FAIR MUSIC...</p>
-
+    <p id="musicStatus" class="fair-status">Connecting...</p>
     <h3>🎧 Available Songs</h3>
     <div id="songList"></div>
   `;
+  main.appendChild(audioSection);
 
-  main.appendChild(section);
+  const $ = id => document.getElementById(id);
 
-  const upload = document.getElementById("musicUpload");
-  const title = document.getElementById("songTitle");
-  const genre = document.getElementById("songGenre");
-  const uploadBtn = document.getElementById("uploadSong");
-  const status = document.getElementById("musicStatus");
-  const songList = document.getElementById("songList");
+  const upload = $("musicUpload");
+  const title = $("songTitle");
+  const genre = $("songGenre");
+  const uploadBtn = $("uploadSong");
+  const status = $("musicStatus");
+  const songList = $("songList");
 
-  const fullName = document.getElementById("fullName");
-  const authEmail = document.getElementById("authEmail");
-  const authPassword = document.getElementById("authPassword");
-  const signUpBtn = document.getElementById("signUpBtn");
-  const loginBtn = document.getElementById("loginBtn");
-  const forgotBtn = document.getElementById("forgotBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const authStatus = document.getElementById("authStatus");
-
-  const resetSection = document.getElementById("resetSection");
-  const newPassword = document.getElementById("newPassword");
-  const updatePasswordBtn =
-    document.getElementById("updatePasswordBtn");
+  const fullName = $("fullName");
+  const authEmail = $("authEmail");
+  const authPassword = $("authPassword");
+  const signUpBtn = $("signUpBtn");
+  const loginBtn = $("loginBtn");
+  const forgotBtn = $("forgotBtn");
+  const logoutBtn = $("logoutBtn");
+  const authStatus = $("authStatus");
+  const resetSection = $("resetSection");
+  const newPassword = $("newPassword");
+  const updatePasswordBtn = $("updatePasswordBtn");
 
   let supabase;
 
   try {
     // =====================================
-    // CONNECT TO SUPABASE
+    // SUPABASE CONNECTION
     // =====================================
 
     for (let i = 0; i < 40; i++) {
@@ -94,45 +252,35 @@ document.addEventListener("DOMContentLoaded", async function () {
         supabase = window.fairSupabase;
         break;
       }
-
       await new Promise(resolve => setTimeout(resolve, 250));
     }
 
     if (!supabase) {
-      throw new Error(
-        "Supabase connection not found. Check index.html."
-      );
+      throw new Error("Supabase connection not found. Check index.html.");
     }
 
     status.textContent = "FAIR MUSIC connected.";
 
     // =====================================
-    // AUTHENTICATION EVENTS
+    // AUTHENTICATION
     // =====================================
 
     supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
         resetSection.style.display = "block";
-        authStatus.textContent =
-          "Enter your new password below.";
+        authStatus.textContent = "Enter your new password below.";
       }
 
       if (event === "SIGNED_IN" && session) {
-        authStatus.textContent =
-          "Welcome to FAIR MUSIC: " + session.user.email;
+        authStatus.textContent = "Welcome to FAIR MUSIC: " + session.user.email;
       }
 
       if (event === "SIGNED_OUT") {
-        authStatus.textContent =
-          "You have logged out successfully.";
+        authStatus.textContent = "You have logged out successfully.";
       }
     });
 
-    // =====================================
-    // CREATE ACCOUNT
-    // =====================================
-
-    signUpBtn.addEventListener("click", async function () {
+    signUpBtn.addEventListener("click", async () => {
       try {
         const name = fullName.value.trim();
         const email = authEmail.value.trim();
@@ -144,8 +292,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         if (password.length < 6) {
-          authStatus.textContent =
-            "Password must have at least 6 characters.";
+          authStatus.textContent = "Password must have at least 6 characters.";
           return;
         }
 
@@ -168,112 +315,84 @@ document.addEventListener("DOMContentLoaded", async function () {
           : "Account created. Please check your email to confirm your account.";
 
       } catch (error) {
-        authStatus.textContent =
-          "Sign up error: " + error.message;
+        authStatus.textContent = "Sign up error: " + error.message;
       } finally {
         signUpBtn.disabled = false;
       }
     });
 
-    // =====================================
-    // LOGIN
-    // =====================================
-
-    loginBtn.addEventListener("click", async function () {
+    loginBtn.addEventListener("click", async () => {
       try {
         const email = authEmail.value.trim();
         const password = authPassword.value;
 
         if (!email || !password) {
-          authStatus.textContent =
-            "Enter your email and password.";
+          authStatus.textContent = "Enter your email and password.";
           return;
         }
 
         loginBtn.disabled = true;
         authStatus.textContent = "Logging in...";
 
-        const { data, error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password
-          });
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
 
         if (error) throw error;
 
-        authStatus.textContent =
-          "Welcome back, " + data.user.email + "!";
+        authStatus.textContent = "Welcome back, " + data.user.email + "!";
 
       } catch (error) {
-        authStatus.textContent =
-          "Login error: " + error.message;
+        authStatus.textContent = "Login error: " + error.message;
       } finally {
         loginBtn.disabled = false;
       }
     });
 
-    // =====================================
-    // FORGOT PASSWORD
-    // =====================================
-
-    forgotBtn.addEventListener("click", async function () {
+    forgotBtn.addEventListener("click", async () => {
       try {
         const email = authEmail.value.trim();
 
         if (!email) {
-          authStatus.textContent =
-            "Enter your email address first.";
+          authStatus.textContent = "Enter your email address first.";
           return;
         }
 
         forgotBtn.disabled = true;
-        authStatus.textContent =
-          "Sending password recovery email...";
+        authStatus.textContent = "Sending password recovery email...";
 
-        const { error } =
-          await supabase.auth.resetPasswordForEmail(email, {
-            redirectTo: SITE_URL
-          });
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: SITE_URL
+        });
 
         if (error) throw error;
 
-        authStatus.textContent =
-          "Recovery email sent. Check your inbox.";
+        authStatus.textContent = "Recovery email sent. Check your inbox.";
 
       } catch (error) {
-        authStatus.textContent =
-          "Recovery error: " + error.message;
+        authStatus.textContent = "Recovery error: " + error.message;
       } finally {
         forgotBtn.disabled = false;
       }
     });
 
-    // =====================================
-    // UPDATE PASSWORD
-    // =====================================
-
-    updatePasswordBtn.addEventListener("click", async function () {
+    updatePasswordBtn.addEventListener("click", async () => {
       try {
         const password = newPassword.value;
 
         if (password.length < 6) {
-          authStatus.textContent =
-            "New password must have at least 6 characters.";
+          authStatus.textContent = "New password must have at least 6 characters.";
           return;
         }
 
         updatePasswordBtn.disabled = true;
         authStatus.textContent = "Updating your password...";
 
-        const { error } = await supabase.auth.updateUser({
-          password: password
-        });
-
+        const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
 
-        authStatus.textContent =
-          "Password updated successfully! You can now login.";
-
+        authStatus.textContent = "Password updated successfully!";
         resetSection.style.display = "none";
         newPassword.value = "";
         authPassword.value = "";
@@ -281,35 +400,21 @@ document.addEventListener("DOMContentLoaded", async function () {
         await supabase.auth.signOut();
 
       } catch (error) {
-        authStatus.textContent =
-          "Password update error: " + error.message;
+        authStatus.textContent = "Password update error: " + error.message;
       } finally {
         updatePasswordBtn.disabled = false;
       }
     });
 
-    // =====================================
-    // LOGOUT
-    // =====================================
-
-    logoutBtn.addEventListener("click", async function () {
+    logoutBtn.addEventListener("click", async () => {
       try {
         const { error } = await supabase.auth.signOut();
-
         if (error) throw error;
-
-        authStatus.textContent =
-          "You have logged out successfully.";
-
+        authStatus.textContent = "You have logged out successfully.";
       } catch (error) {
-        authStatus.textContent =
-          "Logout error: " + error.message;
+        authStatus.textContent = "Logout error: " + error.message;
       }
     });
-
-    // =====================================
-    // CHECK CURRENT LOGIN
-    // =====================================
 
     const { data: sessionData, error: sessionError } =
       await supabase.auth.getSession();
@@ -317,12 +422,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (sessionError) throw sessionError;
 
     if (sessionData.session) {
-      authStatus.textContent =
-        "Logged in as " + sessionData.session.user.email;
+      authStatus.textContent = "Logged in as " + sessionData.session.user.email;
     }
 
     // =====================================
-    // LOAD AVAILABLE SONGS
+    // LOAD SONGS
     // =====================================
 
     async function loadSongs() {
@@ -347,7 +451,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       data.forEach(song => {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "fair-song-card";
 
         const heading = document.createElement("h3");
         heading.textContent = song.title;
@@ -358,7 +462,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         const audio = document.createElement("audio");
         audio.controls = true;
         audio.src = song.audio_url;
-        audio.style.width = "100%";
 
         const downloadBtn = document.createElement("a");
         downloadBtn.href = song.audio_url;
@@ -376,14 +479,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     // UPLOAD SONG
     // =====================================
 
-    uploadBtn.addEventListener("click", async function () {
+    uploadBtn.addEventListener("click", async () => {
       try {
         const { data: authData, error: authError } =
           await supabase.auth.getUser();
 
         if (authError || !authData.user) {
-          status.textContent =
-            "Please login before uploading.";
+          status.textContent = "Please login before uploading.";
           return;
         }
 
@@ -391,23 +493,17 @@ document.addEventListener("DOMContentLoaded", async function () {
         const songName = title.value.trim();
 
         if (!file || !songName) {
-          status.textContent =
-            "Choose a song and enter its title.";
+          status.textContent = "Choose a song and enter its title.";
           return;
         }
 
         if (!file.type.startsWith("audio/")) {
-          status.textContent =
-            "Please select an audio file.";
+          status.textContent = "Please select an audio file.";
           return;
         }
 
-        const user = authData.user;
-        const safeName =
-          file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-
-        const filePath =
-          `${user.id}/${Date.now()}-${safeName}`;
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const filePath = `${authData.user.id}/${Date.now()}-${safeName}`;
 
         uploadBtn.disabled = true;
         status.textContent = "Uploading your song...";
@@ -428,7 +524,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         const { error: databaseError } = await supabase
           .from("songs")
           .insert({
-            artist_id: user.id,
+            artist_id: authData.user.id,
             title: songName,
             genre: genre.value.trim(),
             audio_url: urlData.publicUrl,
@@ -437,18 +533,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (databaseError) throw databaseError;
 
-        status.textContent =
-          "Song uploaded successfully! 🎉";
-
+        status.textContent = "Song uploaded successfully! 🎉";
         upload.value = "";
         title.value = "";
         genre.value = "";
-
         await loadSongs();
 
       } catch (error) {
-        status.textContent =
-          "Upload error: " + error.message;
+        status.textContent = "Upload error: " + error.message;
       } finally {
         uploadBtn.disabled = false;
       }
@@ -459,40 +551,29 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =====================================
 
     const shortsSection = document.createElement("section");
-    shortsSection.className = "card";
+    shortsSection.className = "fair-section";
 
-    const shortsTitle = document.createElement("h2");
-    shortsTitle.textContent = "🎬 FAIR MUSIC SHORTS";
-
-    const shortsCaption = document.createElement("input");
-    shortsCaption.type = "text";
-    shortsCaption.placeholder = "Write a video caption";
-
-    const shortsFile = document.createElement("input");
-    shortsFile.type = "file";
-    shortsFile.accept = "video/*";
-
-    const shortsUpload = document.createElement("button");
-    shortsUpload.textContent = "Upload Short Video";
-
-    const shortsStatus = document.createElement("p");
-    shortsStatus.textContent = "Ready for video uploads.";
-
-    const shortsList = document.createElement("div");
-
-    shortsSection.append(
-      shortsTitle,
-      shortsCaption,
-      shortsFile,
-      shortsUpload,
-      shortsStatus,
-      shortsList
-    );
+    shortsSection.innerHTML = `
+      <h2>🎬 FAIR MUSIC SHORTS</h2>
+      <p>Share your funny moments, music and videos.</p>
+      <input type="text" id="shortsCaption"
+        placeholder="Write a video caption">
+      <input type="file" id="shortsFile" accept="video/*">
+      <button id="shortsUpload">Upload Short Video</button>
+      <p id="shortsStatus" class="fair-status">Ready for video uploads.</p>
+      <div id="shortsList" class="fair-shorts-feed"></div>
+    `;
 
     main.appendChild(shortsSection);
 
+    const shortsCaption = $("shortsCaption");
+    const shortsFile = $("shortsFile");
+    const shortsUpload = $("shortsUpload");
+    const shortsStatus = $("shortsStatus");
+    const shortsList = $("shortsList");
+
     // =====================================
-    // LOAD SHORTS LIKES
+    // LOAD LIKES
     // =====================================
 
     async function loadLikes(shortId, likesCount, likeButton) {
@@ -503,32 +584,56 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       if (error) {
         likesCount.textContent = "Likes unavailable";
-        return false;
+        return;
       }
 
       const { data: userData } = await supabase.auth.getUser();
       const currentUser = userData.user;
-
       const totalLikes = likes ? likes.length : 0;
 
       const alreadyLiked = currentUser && likes
         ? likes.some(item => item.user_id === currentUser.id)
         : false;
 
-      likesCount.textContent =
-        "❤️ " + totalLikes + " Likes";
-
-      likeButton.textContent = alreadyLiked
-        ? "❤️ Unlike"
-        : "🤍 Like";
-
+      likesCount.textContent = totalLikes + " Likes";
+      likeButton.textContent = alreadyLiked ? "❤️" : "🤍";
       likeButton.dataset.liked = alreadyLiked ? "true" : "false";
-
-      return true;
     }
 
     // =====================================
-    // LOAD SHORT VIDEOS AND COMMENTS
+    // LOAD COMMENTS
+    // =====================================
+
+    async function loadComments(shortId, commentsList) {
+      commentsList.textContent = "Loading comments...";
+
+      const { data, error } = await supabase
+        .from("short_comments")
+        .select("id,comment,created_at")
+        .eq("short_id", shortId)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        commentsList.textContent = error.message;
+        return;
+      }
+
+      commentsList.innerHTML = "";
+
+      if (!data || data.length === 0) {
+        commentsList.textContent = "No comments yet.";
+        return;
+      }
+
+      data.forEach(item => {
+        const comment = document.createElement("p");
+        comment.textContent = "💬 " + item.comment;
+        commentsList.appendChild(comment);
+      });
+    }
+
+    // =====================================
+    // LOAD SHORT VIDEOS
     // =====================================
 
     async function loadShortVideos() {
@@ -551,90 +656,69 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
       }
 
-      shortsStatus.textContent = "FAIR MUSIC Shorts videos";
-
-      // =====================================
-      // LOAD COMMENTS FOR EACH VIDEO
-      // =====================================
-
-      async function loadComments(shortId, commentsList) {
-        commentsList.textContent = "Loading comments...";
-
-        const { data: comments, error: commentsError } =
-          await supabase
-            .from("short_comments")
-            .select("id,comment,created_at")
-            .eq("short_id", shortId)
-            .order("created_at", { ascending: true });
-
-        if (commentsError) {
-          commentsList.textContent = commentsError.message;
-          return;
-        }
-
-        commentsList.innerHTML = "";
-
-        if (!comments || comments.length === 0) {
-          commentsList.textContent = "No comments yet.";
-          return;
-        }
-
-        comments.forEach(item => {
-          const commentText = document.createElement("p");
-          commentText.textContent = "💬 " + item.comment;
-          commentsList.appendChild(commentText);
-        });
-      }
-
-      // =====================================
-      // CREATE EACH SHORT VIDEO CARD
-      // =====================================
+      shortsStatus.textContent = "Enjoy FAIR MUSIC Shorts!";
 
       data.forEach(video => {
-        const card = document.createElement("div");
-        card.className = "card";
+        const card = document.createElement("article");
+        card.className = "fair-short-card";
 
-        const caption = document.createElement("p");
-        caption.textContent =
-          video.caption || "FAIR MUSIC SHORT";
+        const stage = document.createElement("div");
+        stage.className = "fair-short-stage";
 
         const player = document.createElement("video");
+        player.className = "fair-short-video";
         player.src = video.video_url;
         player.controls = true;
         player.playsInline = true;
         player.preload = "metadata";
-        player.style.width = "100%";
-        player.style.maxHeight = "450px";
 
-        // =====================================
-        // LIKE BUTTON AND COUNT
-        // =====================================
+        const caption = document.createElement("div");
+        caption.className = "fair-short-caption";
+        caption.textContent =
+          "🎬 " + (video.caption || "FAIR MUSIC SHORT");
 
-        const likeArea = document.createElement("div");
-        likeArea.style.display = "flex";
-        likeArea.style.alignItems = "center";
-        likeArea.style.gap = "12px";
-        likeArea.style.flexWrap = "wrap";
-        likeArea.style.marginTop = "12px";
+        const actions = document.createElement("div");
+        actions.className = "fair-short-actions";
 
         const likeButton = document.createElement("button");
-        likeButton.textContent = "🤍 Like";
+        likeButton.textContent = "🤍";
+        likeButton.setAttribute("aria-label", "Like video");
 
         const likesCount = document.createElement("span");
-        likesCount.textContent = "Loading likes...";
+        likesCount.textContent = "Loading...";
+
+        const shareButton = document.createElement("button");
+        shareButton.textContent = "↗";
+        shareButton.setAttribute("aria-label", "Share video");
+
+        const shareLabel = document.createElement("span");
+        shareLabel.textContent = "Share";
 
         const likeStatus = document.createElement("p");
+        likeStatus.className = "fair-status";
 
-        likeButton.addEventListener("click", async function () {
+        const shareStatus = document.createElement("p");
+        shareStatus.className = "fair-status";
+
+        actions.append(
+          likeButton,
+          likesCount,
+          shareButton,
+          shareLabel
+        );
+
+        stage.append(player, caption, actions);
+
+        // LIKE / UNLIKE
+
+        likeButton.addEventListener("click", async () => {
           try {
             likeButton.disabled = true;
-            likeStatus.textContent = "Updating like...";
 
             const { data: userData, error: userError } =
               await supabase.auth.getUser();
 
             if (userError) throw userError;
-
             if (!userData.user) {
               throw new Error("Please login to like this video.");
             }
@@ -643,48 +727,38 @@ document.addEventListener("DOMContentLoaded", async function () {
             const isLiked = likeButton.dataset.liked === "true";
 
             if (isLiked) {
-              const { error: deleteError } = await supabase
+              const { error } = await supabase
                 .from("short_likes")
                 .delete()
                 .eq("short_id", video.id)
                 .eq("user_id", userId);
 
-              if (deleteError) throw deleteError;
-
+              if (error) throw error;
               likeStatus.textContent = "Like removed.";
             } else {
-              const { error: insertError } = await supabase
+              const { error } = await supabase
                 .from("short_likes")
                 .insert({
                   short_id: video.id,
                   user_id: userId
                 });
 
-              if (insertError) throw insertError;
-
+              if (error) throw error;
               likeStatus.textContent = "You liked this video! ❤️";
             }
 
             await loadLikes(video.id, likesCount, likeButton);
 
           } catch (error) {
-            likeStatus.textContent =
-              "Like error: " + error.message;
+            likeStatus.textContent = "Like error: " + error.message;
           } finally {
             likeButton.disabled = false;
           }
         });
 
-        // =====================================
-        // SHARE BUTTON
-        // =====================================
+        // SHARE
 
-        const shareButton = document.createElement("button");
-        shareButton.textContent = "🔗 Share";
-
-        const shareStatus = document.createElement("p");
-
-        shareButton.addEventListener("click", async function () {
+        shareButton.addEventListener("click", async () => {
           try {
             const shareText =
               (video.caption || "Watch this FAIR MUSIC Short!") +
@@ -697,61 +771,50 @@ document.addEventListener("DOMContentLoaded", async function () {
                 text: shareText,
                 url: SITE_URL
               });
-
               shareStatus.textContent = "Share menu opened.";
             } else if (navigator.clipboard &&
                        navigator.clipboard.writeText) {
               await navigator.clipboard.writeText(shareText);
-
-              shareStatus.textContent =
-                "Share link copied. You can paste it into WhatsApp.";
+              shareStatus.textContent = "Share link copied.";
             } else {
               window.prompt("Copy this FAIR MUSIC share link:", shareText);
-              shareStatus.textContent =
-                "Copy the link and share it.";
             }
 
           } catch (error) {
             if (error.name === "AbortError") {
               shareStatus.textContent = "Sharing cancelled.";
             } else {
-              shareStatus.textContent =
-                "Share error: " + error.message;
+              shareStatus.textContent = "Share error: " + error.message;
             }
           }
         });
 
-        likeArea.append(likeButton, likesCount, shareButton);
+        // COMMENTS
 
-        // =====================================
-        // COMMENTS AREA
-        // =====================================
+        const commentsArea = document.createElement("div");
+        commentsArea.className = "fair-short-comments";
 
         const commentsTitle = document.createElement("h3");
         commentsTitle.textContent = "💬 Comments";
 
         const commentsList = document.createElement("div");
+        commentsList.className = "fair-comment-list";
 
         const commentInput = document.createElement("textarea");
         commentInput.placeholder = "Write your comment...";
         commentInput.maxLength = 1000;
-        commentInput.style.width = "100%";
 
         const commentButton = document.createElement("button");
         commentButton.textContent = "Send Comment";
 
         const commentStatus = document.createElement("p");
+        commentStatus.className = "fair-status";
 
-        // =====================================
-        // SEND COMMENT
-        // =====================================
-
-        commentButton.addEventListener("click", async function () {
+        commentButton.addEventListener("click", async () => {
           const comment = commentInput.value.trim();
 
           if (!comment) {
-            commentStatus.textContent =
-              "Please write a comment first.";
+            commentStatus.textContent = "Please write a comment first.";
             return;
           }
 
@@ -763,45 +826,32 @@ document.addEventListener("DOMContentLoaded", async function () {
               await supabase.auth.getUser();
 
             if (userError) throw userError;
-
             if (!userData.user) {
               throw new Error("Please login to leave a comment.");
             }
 
-            const { error: saveError } = await supabase
+            const { error } = await supabase
               .from("short_comments")
               .insert({
                 short_id: video.id,
                 user_id: userData.user.id,
-                comment: comment
+                comment
               });
 
-            if (saveError) throw saveError;
+            if (error) throw error;
 
             commentInput.value = "";
-            commentStatus.textContent =
-              "Comment sent successfully!";
-
+            commentStatus.textContent = "Comment sent successfully!";
             await loadComments(video.id, commentsList);
 
           } catch (error) {
-            commentStatus.textContent =
-              "Comment error: " + error.message;
+            commentStatus.textContent = "Comment error: " + error.message;
           } finally {
             commentButton.disabled = false;
           }
         });
 
-        // =====================================
-        // ADD ALL SHORTS ELEMENTS
-        // =====================================
-
-        card.append(
-          caption,
-          player,
-          likeArea,
-          likeStatus,
-          shareStatus,
+        commentsArea.append(
           commentsTitle,
           commentsList,
           commentInput,
@@ -809,6 +859,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           commentStatus
         );
 
+        card.append(stage, likeStatus, shareStatus, commentsArea);
         shortsList.appendChild(card);
 
         loadLikes(video.id, likesCount, likeButton);
@@ -820,40 +871,34 @@ document.addEventListener("DOMContentLoaded", async function () {
     // UPLOAD SHORT VIDEO
     // =====================================
 
-    shortsUpload.addEventListener("click", async function () {
+    shortsUpload.addEventListener("click", async () => {
       const file = shortsFile.files[0];
 
       if (!file) {
-        shortsStatus.textContent =
-          "Please select a video first.";
+        shortsStatus.textContent = "Please select a video first.";
         return;
       }
 
       if (!file.type.startsWith("video/")) {
-        shortsStatus.textContent =
-          "Please select a valid video file.";
+        shortsStatus.textContent = "Please select a valid video file.";
         return;
       }
 
-      shortsUpload.disabled = true;
-      shortsStatus.textContent = "Uploading video...";
-
       try {
+        shortsUpload.disabled = true;
+        shortsStatus.textContent = "Uploading video...";
+
         const { data: userData, error: userError } =
           await supabase.auth.getUser();
 
         if (userError) throw userError;
-
         if (!userData.user) {
           throw new Error("Please login first.");
         }
 
-        const safeName =
-          file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         const filePath =
-          userData.user.id + "/" +
-          Date.now() + "-" + safeName;
+          userData.user.id + "/" + Date.now() + "-" + safeName;
 
         const { error: uploadError } = await supabase.storage
           .from("Fair_Music_video")
@@ -878,24 +923,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (saveError) throw saveError;
 
-        shortsStatus.textContent =
-          "Video uploaded successfully! 🎉";
-
+        shortsStatus.textContent = "Video uploaded successfully! 🎉";
         shortsCaption.value = "";
         shortsFile.value = "";
 
         await loadShortVideos();
 
       } catch (error) {
-        shortsStatus.textContent =
-          "Upload error: " + error.message;
+        shortsStatus.textContent = "Upload error: " + error.message;
       } finally {
         shortsUpload.disabled = false;
       }
     });
 
     // =====================================
-    // LOAD SHORTS AND SONGS
+    // INITIAL LOAD
     // =====================================
 
     await loadShortVideos();
@@ -904,5 +946,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   } catch (error) {
     status.textContent = error.message;
     authStatus.textContent = error.message;
+    console.error("FAIR MUSIC error:", error);
   }
 });
