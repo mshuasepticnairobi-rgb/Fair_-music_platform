@@ -367,7 +367,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         downloadBtn.style.display = "block";
         downloadBtn.style.marginTop = "10px";
 
-        // FIXED: Correct card append syntax
         card.append(heading, category, audio, downloadBtn);
         songList.appendChild(card);
       });
@@ -493,7 +492,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     main.appendChild(shortsSection);
 
     // =====================================
-    // LOAD SHORT VIDEOS
+    // LOAD SHORT VIDEOS AND COMMENTS
     // =====================================
 
     async function loadShortVideos() {
@@ -519,6 +518,36 @@ document.addEventListener("DOMContentLoaded", async function () {
       shortsStatus.textContent =
         "FAIR MUSIC Shorts videos";
 
+      // LOAD COMMENTS FOR EACH VIDEO
+      async function loadComments(shortId, commentsList) {
+        commentsList.textContent = "Loading comments...";
+
+        const { data: comments, error: commentsError } =
+          await supabase
+            .from("short_comments")
+            .select("id,comment,created_at")
+            .eq("short_id", shortId)
+            .order("created_at", { ascending: true });
+
+        if (commentsError) {
+          commentsList.textContent = commentsError.message;
+          return;
+        }
+
+        commentsList.innerHTML = "";
+
+        if (!comments || comments.length === 0) {
+          commentsList.textContent = "Hakuna maoni bado.";
+          return;
+        }
+
+        comments.forEach(item => {
+          const commentText = document.createElement("p");
+          commentText.textContent = "💬 " + item.comment;
+          commentsList.appendChild(commentText);
+        });
+      }
+
       data.forEach(video => {
         const card = document.createElement("div");
         card.className = "card";
@@ -535,8 +564,82 @@ document.addEventListener("DOMContentLoaded", async function () {
         player.style.width = "100%";
         player.style.maxHeight = "450px";
 
-        card.append(caption, player);
+        // COMMENTS AREA
+        const commentsTitle = document.createElement("h3");
+        commentsTitle.textContent = "💬 Comments";
+
+        const commentsList = document.createElement("div");
+
+        const commentInput = document.createElement("textarea");
+        commentInput.placeholder = "Andika comment yako...";
+        commentInput.maxLength = 1000;
+        commentInput.style.width = "100%";
+
+        const commentButton = document.createElement("button");
+        commentButton.textContent = "Send Comment";
+
+        const commentStatus = document.createElement("p");
+
+        // SEND COMMENT
+        commentButton.addEventListener("click", async function () {
+          const comment = commentInput.value.trim();
+
+          if (!comment) {
+            commentStatus.textContent =
+              "Andika comment kwanza.";
+            return;
+          }
+
+          try {
+            commentButton.disabled = true;
+            commentStatus.textContent = "Inatuma comment...";
+
+            const { data: userData, error: userError } =
+              await supabase.auth.getUser();
+
+            if (userError) throw userError;
+
+            if (!userData.user) {
+              throw new Error("Login kwanza ili kutoa comment.");
+            }
+
+            const { error: saveError } = await supabase
+              .from("short_comments")
+              .insert({
+                short_id: video.id,
+                user_id: userData.user.id,
+                comment: comment
+              });
+
+            if (saveError) throw saveError;
+
+            commentInput.value = "";
+            commentStatus.textContent =
+              "Comment imetumwa vizuri!";
+
+            await loadComments(video.id, commentsList);
+
+          } catch (error) {
+            commentStatus.textContent =
+              "Comment error: " + error.message;
+          } finally {
+            commentButton.disabled = false;
+          }
+        });
+
+        card.append(
+          caption,
+          player,
+          commentsTitle,
+          commentsList,
+          commentInput,
+          commentButton,
+          commentStatus
+        );
+
         shortsList.appendChild(card);
+
+        loadComments(video.id, commentsList);
       });
     }
 
