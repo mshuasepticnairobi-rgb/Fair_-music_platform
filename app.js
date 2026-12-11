@@ -216,7 +216,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     $("fairUploadSong").onclick = async () => {
       if (!currentUser) {
-        musicStatus.textContent = "Login kwanza kupakia wimbo.";
+        musicStatus.textContent = "Login first to upload a song.";
+        return;
+      } kwanza kupakia wimbo.";
         return;
       }
       const file = $("fairSongFile").files[0];
