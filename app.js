@@ -446,7 +446,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         shortsStatus.textContent = "Save: " + error.message;
       }
     }
-
     // SHORTS: SHARE VIDEO - SIKUGUSA KAMA ULVYONIAMBIA
     async function shareShort(video) {
       const shareUrl = SITE_URL + "?short=" + encodeURIComponent(video.id);
@@ -468,7 +467,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (error.name !== "AbortError") shortsStatus.textContent = "Share: " + error.message;
       }
     }
-
     async function toggleFollow(video, button) {
       try {
         if (!currentUser) throw new Error("Login kwanza ili kumfuata mtumiaji.");
