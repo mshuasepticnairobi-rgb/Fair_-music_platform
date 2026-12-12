@@ -1710,7 +1710,313 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     });
 
-    // ==============================
+   
+    // ==========================================
+    // FAIR MUSIC CAMERA + STORIES (24 HOURS)
+    // ==========================================
+
+    const cameraBox = document.createElement("section");
+    cameraBox.className = "fair-section";
+
+    cameraBox.innerHTML = `
+      <h2>📸 FAIR MUSIC CAMERA</h2>
+      <video id="fairCameraPreview"
+        autoplay muted playsinline
+        style="width:100%;max-height:420px;background:#000;border-radius:12px">
+      </video>
+
+      <p id="fairCameraStatus" class="fair-status">
+        Camera haijawashwa.
+      </p>
+
+      <button type="button" id="fairStartCamera">Open Camera</button>
+      <button type="button" id="fairSwitchCamera">Switch Camera</button>
+      <button type="button" id="fairRecordVideo">Start Recording</button>
+      <button type="button" id="fairStopCamera">Stop Camera</button>
+
+      <h3>🎨 Camera Effects</h3>
+      <select id="fairCameraFilter"
+        style="width:100%;padding:12px;background:#202020;color:white">
+        <option value="none">Normal</option>
+        <option value="grayscale(1)">Black & White</option>
+        <option value="sepia(1)">Sepia</option>
+        <option value="contrast(1.4)">High Contrast</option>
+        <option value="saturate(1.8)">Color Boost</option>
+      </select>
+
+      <h3>📤 Upload from Gallery</h3>
+      <input type="file" id="fairGalleryVideo" accept="video/*">
+
+      <h3>🌟 Upload a Story (24 Hours)</h3>
+      <input type="file" id="fairStoryFile" accept="video/*">
+      <input id="fairStoryCaption" placeholder="Story caption">
+      <button type="button" id="fairUploadStory">Share Story</button>
+
+      <p id="fairStoryStatus" class="fair-status"></p>
+      <div id="fairStoryList"></div>
+    `;
+
+    shortsSection.appendChild(cameraBox);
+
+    const cameraPreview = $("fairCameraPreview");
+    const cameraStatus = $("fairCameraStatus");
+    const cameraFilter = $("fairCameraFilter");
+
+    let fairCameraStream = null;
+    let fairRecorder = null;
+    let fairRecordedParts = [];
+    let fairFacingMode = "user";
+
+    cameraFilter.addEventListener("change", () => {
+      cameraPreview.style.filter = cameraFilter.value;
+    });
+
+    async function openFairCamera() {
+      try {
+        if (!navigator.mediaDevices?.getUserMedia) {
+          throw new Error("Camera haipatikani kwenye browser hii.");
+        }
+
+        if (fairCameraStream) {
+          fairCameraStream.getTracks().forEach(track => track.stop());
+        }
+
+        fairCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: fairFacingMode },
+          audio: true
+        });
+
+        cameraPreview.srcObject = fairCameraStream;
+        cameraStatus.textContent = "Camera imefunguliwa.";
+
+      } catch (error) {
+        cameraStatus.textContent = "Camera error: " + error.message;
+      }
+    }
+
+    $("fairStartCamera").addEventListener("click", openFairCamera);
+
+    $("fairSwitchCamera").addEventListener("click", async () => {
+      fairFacingMode =
+        fairFacingMode === "user" ? "environment" : "user";
+      await openFairCamera();
+    });
+
+    $("fairStopCamera").addEventListener("click", () => {
+      if (fairRecorder && fairRecorder.state === "recording") {
+        fairRecorder.stop();
+      }
+
+      if (fairCameraStream) {
+        fairCameraStream.getTracks().forEach(track => track.stop());
+        fairCameraStream = null;
+      }
+
+      cameraPreview.srcObject = null;
+      cameraStatus.textContent = "Camera imesimamishwa.";
+    });
+
+    $("fairRecordVideo").addEventListener("click", async () => {
+      try {
+        if (!currentUser) {
+          throw new Error("Login kwanza kurekodi video.");
+        }
+
+        if (!fairCameraStream) {
+          await openFairCamera();
+        }
+
+        if (!fairCameraStream) return;
+
+        if (!window.MediaRecorder) {
+          throw new Error("Recording haijaungwa mkono na browser hii.");
+        }
+
+        if (fairRecorder?.state === "recording") {
+          fairRecorder.stop();
+          $("fairRecordVideo").textContent = "Start Recording";
+          return;
+        }
+
+        fairRecordedParts = [];
+
+        const mimeType = MediaRecorder.isTypeSupported("video/webm")
+          ? "video/webm"
+          : "";
+
+        fairRecorder = new MediaRecorder(
+          fairCameraStream,
+          mimeType ? { mimeType } : undefined
+        );
+
+        fairRecorder.ondataavailable = event => {
+          if (event.data.size > 0) {
+            fairRecordedParts.push(event.data);
+          }
+        };
+
+        fairRecorder.onstop = async () => {
+          try {
+            cameraStatus.textContent = "Uploading recorded video...";
+
+            const blob = new Blob(fairRecordedParts, {
+              type: fairRecorder.mimeType || "video/webm"
+            });
+
+            const file = new File(
+              [blob],
+              "fair-short-" + Date.now() + ".webm",
+              { type: blob.type }
+            );
+
+            await uploadFairVideo(file, "short", "");
+
+            cameraStatus.textContent = "Video imewekwa kwenye Shorts.";
+            await loadShortVideos();
+
+          } catch (error) {
+            cameraStatus.textContent = "Recording upload error: " + error.message;
+          }
+        };
+
+        fairRecorder.start();
+        $("fairRecordVideo").textContent = "Stop Recording";
+        cameraStatus.textContent = "Inarekodi video...";
+
+      } catch (error) {
+        cameraStatus.textContent = error.message;
+      }
+    });
+
+    async function uploadFairVideo(file, type, captionText) {
+      await refreshUser();
+
+      if (!currentUser) {
+        throw new Error("Login kwanza.");
+      }
+
+      if (!file || !file.type.startsWith("video/")) {
+        throw new Error("Chagua video sahihi.");
+      }
+
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath =
+        currentUser.id + "/" + Date.now() + "-" + safeName;
+
+      const { error: uploadError } = await supabase.storage
+        .from("Fair_Music_video")
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from("Fair_Music_video")
+        .getPublicUrl(filePath);
+
+      const record = {
+        user_id: currentUser.id,
+        caption: captionText || "",
+        video_url: urlData.publicUrl,
+        video_type: type
+      };
+
+      if (type === "story") {
+        record.expires_at =
+          new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+      }
+
+      const { error: saveError } = await supabase
+        .from("short_videos")
+        .insert(record);
+
+      if (saveError) throw saveError;
+    }
+
+    $("fairGalleryVideo").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        cameraStatus.textContent = "Uploading gallery video...";
+        await uploadFairVideo(file, "short", shortsCaption.value.trim());
+        cameraStatus.textContent = "Gallery video uploaded!";
+        event.target.value = "";
+        await loadShortVideos();
+      } catch (error) {
+        cameraStatus.textContent = "Upload error: " + error.message;
+      }
+    });
+
+    $("fairUploadStory").addEventListener("click", async () => {
+      const file = $("fairStoryFile").files[0];
+      const captionText = $("fairStoryCaption").value.trim();
+
+      try {
+        $("fairUploadStory").disabled = true;
+        $("fairStoryStatus").textContent = "Uploading Story...";
+
+        await uploadFairVideo(file, "story", captionText);
+
+        $("fairStoryStatus").textContent =
+          "Story imewekwa na itaisha baada ya saa 24.";
+
+        $("fairStoryFile").value = "";
+        $("fairStoryCaption").value = "";
+
+        await loadFairStories();
+
+      } catch (error) {
+        $("fairStoryStatus").textContent =
+          "Story error: " + error.message;
+      } finally {
+        $("fairUploadStory").disabled = false;
+      }
+    });
+
+    async function loadFairStories() {
+      const list = $("fairStoryList");
+      list.textContent = "Loading Stories...";
+
+      const { data, error } = await supabase
+        .from("short_videos")
+        .select("id,caption,video_url,created_at,expires_at")
+        .eq("video_type", "story")
+        .gt("expires_at", new Date().toISOString())
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        list.textContent = "Stories error: " + error.message;
+        return;
+      }
+
+      list.innerHTML = "<h3>✨ Recent Stories</h3>";
+
+      if (!data || !data.length) {
+        list.textContent = "Hakuna Stories kwa sasa.";
+        return;
+      }
+
+      data.forEach(story => {
+        const item = document.createElement("div");
+        item.className = "fair-song-card";
+
+        const caption = document.createElement("p");
+        caption.textContent = story.caption || "FAIR MUSIC Story";
+
+        const video = document.createElement("video");
+        video.src = story.video_url;
+        video.controls = true;
+        video.playsInline = true;
+        video.style.width = "100%";
+
+        item.append(caption, video);
+        list.appendChild(item);
+      });
+    }
+ // ==============================
     // INITIAL LOAD
     // ==============================
 
