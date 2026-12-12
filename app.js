@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", async function () {
-  if (return;;
+  if if (window.__FAIR_MUSIC_APP_STARTED) return;
 
   const main = document.querySelector("main");
   if (!main) return;
