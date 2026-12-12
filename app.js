@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   window.__FAIR_MUSIC_APP_STARTED = true;
 
   const SITE_URL = "https://mshuasepticnairobi-rgb.github.io/Fair_-music_platform/";
-  const VIDEO_BUCKET = "fair music video";
+  const VIDEO_BUCKET = "Fair_Music_video";";
   const AUDIO_BUCKET = "Fair_Music_audio";
 
   const $ = id => document.getElementById(id);
