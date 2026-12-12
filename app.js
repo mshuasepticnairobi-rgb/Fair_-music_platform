@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   const SITE_URL = "https://mshuasepticnairobi-rgb.github.io/Fair_-music_platform/";
   const VIDEO_BUCKET = "fair music video";
   const AUDIO_BUCKET = "Fair_Music_audio";
-  const COVER_BUCKET = "Fair_Music_cover";
 
   const $ = id => document.getElementById(id);
 
@@ -34,8 +33,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     .fair-short-actions{position:absolute;right:9px;bottom:65px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:7px}
     .fair-short-actions button{width:46px;height:44px;border-radius:50%;padding:4px;margin:0;background:#222d;color:white;border:1px solid #777;font-size:19px}
     .fair-short-actions span{color:white;font-size:11px;text-shadow:0 1px 4px black}
-    .fair-short-comments{display:none;position:absolute;z-index:8;left:0;right:0;bottom:0;max-height:68%;overflow-y:auto;background:#0f0ff7;border-radius:20px 20px 0 0;padding:15px;box-sizing:border-box}
-    .fair-short-comments{background:rgba(15,15,15,.97);border-top:1px solid #555}
+    .fair-short-comments{display:none;position:absolute;z-index:8;left:0;right:0;bottom:0;max-height:68%;overflow-y:auto;background:rgba(15,15,15,.97);border-top:1px solid #555;border-radius:20px 20px 0 0;padding:15px;box-sizing:border-box}
     .fair-comment-list{max-height:180px;overflow-y:auto}
     .fair-comment-list p{border-bottom:1px solid #333;padding:9px 0;overflow-wrap:anywhere}
     .fair-empty{text-align:center;padding:25px;color:#ccc}
@@ -45,8 +43,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     .fair-camera-controls button{flex:1;min-width:95px}
     .fair-mode-active{outline:2px solid white}
     .fair-recording{background:#b00020!important;color:white!important}
-    .fair-story-card{background:#1b1b1b;padding:10px;border-radius:12px;margin:10px 0}
-    .fair-story-card video{width:100%;max-height:350px}
+    #fairCameraFrontLight{display:none;position:absolute;inset:0;background:#fff;opacity:.65;pointer-events:none}
+    .fair-camera-preview-wrap{position:relative}
+    #fairRecordButton{width:100%;padding:17px;margin-top:12px;touch-action:none;user-select:none}
     @media(max-width:600px){.fair-short-stage{height:75vh;min-height:430px}}
   `;
   document.head.appendChild(style);
@@ -105,12 +104,14 @@ document.addEventListener("DOMContentLoaded", async function () {
   const uploadBtn = $("uploadSong");
   const status = $("musicStatus");
   const songList = $("songList");
+
   const fullName = $("fullName");
   const authEmail = $("authEmail");
   const authPassword = $("authPassword");
   const authStatus = $("authStatus");
   const resetSection = $("resetSection");
   const newPassword = $("newPassword");
+
   const shortsCaption = $("shortsCaption");
   const shortsFile = $("shortsFile");
   const shortsUpload = $("shortsUpload");
@@ -139,6 +140,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     status.textContent = "FAIR MUSIC connected.";
 
+    async function refreshUser() {
+      const { data, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      currentUser = data.user || null;
+      await loadFollowedUsers();
+    }
+
     async function loadFollowedUsers() {
       followedUsers = new Set();
       if (!currentUser) return;
@@ -152,15 +160,155 @@ document.addEventListener("DOMContentLoaded", async function () {
         console.error("Following load error:", error);
         return;
       }
+
       (data || []).forEach(row => followedUsers.add(row.following_id));
     }
 
-    async function refreshUser() {
-      const { data, error } = await supabase.auth.getUser();
-      if (error) throw error;
-      currentUser = data.user || null;
-      await loadFollowedUsers();
-    }
+    // ACCOUNT REGISTRATION
+
+    $("signUpBtn").addEventListener("click", async () => {
+      try {
+        const name = fullName.value.trim();
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+
+        if (!name || !email || !password) {
+          throw new Error("Please fill in all fields.");
+        }
+
+        if (password.length < 6) {
+          throw new Error("Password must have at least 6 characters.");
+        }
+
+        $("signUpBtn").disabled = true;
+        authStatus.textContent = "Creating your account...";
+
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: name },
+            emailRedirectTo: SITE_URL
+          }
+        });
+
+        if (error) throw error;
+
+        authStatus.textContent = data.session
+          ? "Account created successfully! Welcome to FAIR MUSIC."
+          : "Account created. Please check your email to confirm your account.";
+
+      } catch (error) {
+        authStatus.textContent = "Sign up error: " + error.message;
+      } finally {
+        $("signUpBtn").disabled = false;
+      }
+    });
+
+    // LOGIN
+
+    $("loginBtn").addEventListener("click", async () => {
+      try {
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+
+        if (!email || !password) {
+          throw new Error("Enter your email and password.");
+        }
+
+        $("loginBtn").disabled = true;
+        authStatus.textContent = "Logging in...";
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        currentUser = data.user;
+        await loadFollowedUsers();
+
+        authStatus.textContent = "Welcome back, " + data.user.email + "!";
+        await loadShortVideos();
+
+      } catch (error) {
+        authStatus.textContent = "Login error: " + error.message;
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    });
+
+    // FORGOT PASSWORD
+
+    $("forgotBtn").addEventListener("click", async () => {
+      try {
+        const email = authEmail.value.trim();
+        if (!email) throw new Error("Enter your email address first.");
+
+        $("forgotBtn").disabled = true;
+
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: SITE_URL
+        });
+
+        if (error) throw error;
+
+        authStatus.textContent = "Recovery email sent. Check your inbox.";
+
+      } catch (error) {
+        authStatus.textContent = "Recovery error: " + error.message;
+      } finally {
+        $("forgotBtn").disabled = false;
+      }
+    });
+
+    // UPDATE PASSWORD
+
+    $("updatePasswordBtn").addEventListener("click", async () => {
+      try {
+        const password = newPassword.value;
+
+        if (password.length < 6) {
+          throw new Error("New password must have at least 6 characters.");
+        }
+
+        $("updatePasswordBtn").disabled = true;
+
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) throw error;
+
+        authStatus.textContent = "Password updated successfully!";
+        resetSection.style.display = "none";
+        newPassword.value = "";
+        authPassword.value = "";
+
+        await supabase.auth.signOut();
+
+      } catch (error) {
+        authStatus.textContent = "Password update error: " + error.message;
+      } finally {
+        $("updatePasswordBtn").disabled = false;
+      }
+    });
+
+    // LOGOUT
+
+    $("logoutBtn").addEventListener("click", async () => {
+      try {
+        const { error } = await supabase.auth.signOut();
+        if (error) throw error;
+
+        currentUser = null;
+        followedUsers.clear();
+        authStatus.textContent = "You have logged out successfully.";
+
+        renderShortVideos();
+
+      } catch (error) {
+        authStatus.textContent = "Logout error: " + error.message;
+      }
+    });
 
     supabase.auth.onAuthStateChange((event, session) => {
       currentUser = session?.user || null;
@@ -172,6 +320,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       if (event === "SIGNED_IN" && session) {
         authStatus.textContent = "Welcome to FAIR MUSIC: " + session.user.email;
+
         setTimeout(async () => {
           await loadFollowedUsers();
           renderShortVideos();
@@ -185,120 +334,19 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     });
 
-    $("signUpBtn").addEventListener("click", async () => {
-      try {
-        const name = fullName.value.trim();
-        const email = authEmail.value.trim();
-        const password = authPassword.value;
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
 
-        if (!name || !email || !password) throw new Error("Please fill in all fields.");
-        if (password.length < 6) throw new Error("Password must have at least 6 characters.");
-
-        $("signUpBtn").disabled = true;
-        authStatus.textContent = "Creating your account...";
-
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: name },
-            emailRedirectTo: SITE_URL
-          }
-        });
-        if (error) throw error;
-
-        authStatus.textContent = data.session
-          ? "Account created successfully! Welcome to FAIR MUSIC."
-          : "Account created. Please check your email to confirm your account.";
-      } catch (error) {
-        authStatus.textContent = "Sign up error: " + error.message;
-      } finally {
-        $("signUpBtn").disabled = false;
-      }
-    });
-
-    $("loginBtn").addEventListener("click", async () => {
-      try {
-        const email = authEmail.value.trim();
-        const password = authPassword.value;
-        if (!email || !password) throw new Error("Enter your email and password.");
-
-        $("loginBtn").disabled = true;
-        authStatus.textContent = "Logging in...";
-
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-
-        currentUser = data.user;
-        await loadFollowedUsers();
-        authStatus.textContent = "Welcome back, " + data.user.email + "!";
-        renderShortVideos();
-      } catch (error) {
-        authStatus.textContent = "Login error: " + error.message;
-      } finally {
-        $("loginBtn").disabled = false;
-      }
-    });
-
-    $("forgotBtn").addEventListener("click", async () => {
-      try {
-        const email = authEmail.value.trim();
-        if (!email) throw new Error("Enter your email address first.");
-
-        $("forgotBtn").disabled = true;
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: SITE_URL
-        });
-        if (error) throw error;
-        authStatus.textContent = "Recovery email sent. Check your inbox.";
-      } catch (error) {
-        authStatus.textContent = "Recovery error: " + error.message;
-      } finally {
-        $("forgotBtn").disabled = false;
-      }
-    });
-
-    $("updatePasswordBtn").addEventListener("click", async () => {
-      try {
-        const password = newPassword.value;
-        if (password.length < 6) throw new Error("New password must have at least 6 characters.");
-
-        $("updatePasswordBtn").disabled = true;
-        const { error } = await supabase.auth.updateUser({ password });
-        if (error) throw error;
-
-        authStatus.textContent = "Password updated successfully!";
-        resetSection.style.display = "none";
-        newPassword.value = "";
-        authPassword.value = "";
-        await supabase.auth.signOut();
-      } catch (error) {
-        authStatus.textContent = "Password update error: " + error.message;
-      } finally {
-        $("updatePasswordBtn").disabled = false;
-      }
-    });
-
-    $("logoutBtn").addEventListener("click", async () => {
-      try {
-        const { error } = await supabase.auth.signOut();
-        if (error) throw error;
-        currentUser = null;
-        followedUsers.clear();
-        authStatus.textContent = "You have logged out successfully.";
-        renderShortVideos();
-      } catch (error) {
-        authStatus.textContent = "Logout error: " + error.message;
-      }
-    });
-
-    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
     if (sessionError) throw sessionError;
+
     currentUser = sessionData.session?.user || null;
     await loadFollowedUsers();
 
+    // AUDIO: LOAD SONGS
+
     async function loadSongs() {
       songList.textContent = "Loading songs...";
+
       const { data, error } = await supabase
         .from("songs")
         .select("id,title,genre,audio_url,plays")
@@ -310,6 +358,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
 
       songList.innerHTML = "";
+
       if (!data?.length) {
         songList.textContent = "No songs uploaded yet.";
         return;
@@ -343,62 +392,90 @@ document.addEventListener("DOMContentLoaded", async function () {
       });
     }
 
+    // AUDIO: UPLOAD SONG
+
     uploadBtn.addEventListener("click", async () => {
       try {
         await refreshUser();
-        if (!currentUser) throw new Error("Please login before uploading.");
+
+        if (!currentUser) {
+          throw new Error("Please login before uploading.");
+        }
 
         const file = upload.files[0];
         const songName = title.value.trim();
-        if (!file || !songName) throw new Error("Choose a song and enter its title.");
-        if (!file.type.startsWith("audio/")) throw new Error("Please select an audio file.");
+
+        if (!file || !songName) {
+          throw new Error("Choose a song and enter its title.");
+        }
+
+        if (!file.type.startsWith("audio/")) {
+          throw new Error("Please select an audio file.");
+        }
 
         uploadBtn.disabled = true;
         status.textContent = "Uploading your song...";
 
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const filePath = currentUser.id + "/" + Date.now() + "-" + safeName;
+        const filePath =
+          currentUser.id + "/" + Date.now() + "-" + safeName;
 
         const { error: storageError } = await supabase.storage
           .from(AUDIO_BUCKET)
-          .upload(filePath, file, { contentType: file.type, upsert: false });
+          .upload(filePath, file, {
+            contentType: file.type,
+            upsert: false
+          });
+
         if (storageError) throw storageError;
 
-        const { data: urlData } = supabase.storage.from(AUDIO_BUCKET).getPublicUrl(filePath);
+        const { data: urlData } = supabase.storage
+          .from(AUDIO_BUCKET)
+          .getPublicUrl(filePath);
 
-        const { error: databaseError } = await supabase.from("songs").insert({
-          artist_id: currentUser.id,
-          title: songName,
-          genre: genre.value.trim(),
-          audio_url: urlData.publicUrl,
-          plays: 0
-        });
+        const { error: databaseError } = await supabase
+          .from("songs")
+          .insert({
+            artist_id: currentUser.id,
+            title: songName,
+            genre: genre.value.trim(),
+            audio_url: urlData.publicUrl,
+            plays: 0
+          });
+
         if (databaseError) throw databaseError;
 
         status.textContent = "Song uploaded successfully!";
+
         upload.value = "";
         title.value = "";
         genre.value = "";
+
         await loadSongs();
+
       } catch (error) {
         status.textContent = "Upload error: " + error.message;
       } finally {
         uploadBtn.disabled = false;
       }
     });
-    // =====================================
+
     // SHORTS: UPLOAD VIDEO
-    // =====================================
 
     async function uploadFairVideo(file, type = "short", caption = "") {
       await refreshUser();
-      if (!currentUser) throw new Error("Login kwanza ili kupakia video.");
+
+      if (!currentUser) {
+        throw new Error("Login kwanza ili kupakia video.");
+      }
+
       if (!file || !file.type.startsWith("video/")) {
         throw new Error("Chagua video sahihi.");
       }
 
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const filePath = currentUser.id + "/" + Date.now() + "-" + safeName;
+      const filePath =
+        currentUser.id + "/" + Date.now() + "-" + safeName;
 
       const { error: storageError } = await supabase.storage
         .from(VIDEO_BUCKET)
@@ -413,39 +490,42 @@ document.addEventListener("DOMContentLoaded", async function () {
         .from(VIDEO_BUCKET)
         .getPublicUrl(filePath);
 
-      const record = {
-        user_id: currentUser.id,
-        video_url: urlData.publicUrl,
-        caption: caption,
-        video_type: type
-      };
-
-      if (type === "story") {
-        record.expires_at = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-      }
-
       const { error: insertError } = await supabase
         .from("short_videos")
-        .insert(record);
+        .insert({
+          user_id: currentUser.id,
+          video_url: urlData.publicUrl,
+          caption: caption,
+          video_type: type
+        });
 
       if (insertError) throw insertError;
+
       return urlData.publicUrl;
     }
 
     shortsUpload.addEventListener("click", async () => {
       try {
         const file = shortsFile.files[0];
+
         if (!file) throw new Error("Chagua video kwanza.");
 
         shortsUpload.disabled = true;
         shortsStatus.textContent = "Video inapakiwa...";
 
-        await uploadFairVideo(file, "short", shortsCaption.value.trim());
+        await uploadFairVideo(
+          file,
+          "short",
+          shortsCaption.value.trim()
+        );
 
         shortsStatus.textContent = "Video imepakiwa vizuri!";
+
         shortsFile.value = "";
         shortsCaption.value = "";
+
         await loadShortVideos();
+
       } catch (error) {
         shortsStatus.textContent = "Hitilafu: " + error.message;
       } finally {
@@ -453,9 +533,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     });
 
-    // =====================================
     // SHORTS: LOAD VIDEOS
-    // =====================================
 
     async function loadShortVideos() {
       shortsList.textContent = "Loading Shorts...";
@@ -475,9 +553,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       renderShortVideos();
     }
 
-    // =====================================
     // SHORTS: HELPERS
-    // =====================================
 
     function makeShortButton(label, titleText, callback) {
       const button = document.createElement("button");
@@ -507,13 +583,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         "FAIR MUSIC user";
     }
 
-    // =====================================
     // SHORTS: LIKE
-    // =====================================
 
     async function toggleShortLike(video, likeButton, countLabel) {
       try {
-        if (!currentUser) throw new Error("Login kwanza ili kuweka Like.");
+        if (!currentUser) {
+          throw new Error("Login kwanza ili kuweka Like.");
+        }
 
         const { data: existing, error: findError } = await supabase
           .from("short_likes")
@@ -529,8 +605,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             .from("short_likes")
             .delete()
             .eq("id", existing.id);
+
           if (error) throw error;
           likeButton.textContent = "♡";
+
         } else {
           const { error } = await supabase
             .from("short_likes")
@@ -538,6 +616,7 @@ document.addEventListener("DOMContentLoaded", async function () {
               video_id: video.id,
               user_id: currentUser.id
             });
+
           if (error) throw error;
           likeButton.textContent = "♥";
         }
@@ -548,14 +627,13 @@ document.addEventListener("DOMContentLoaded", async function () {
           .eq("video_id", video.id);
 
         if (!countError) countLabel.textContent = count || 0;
+
       } catch (error) {
         shortsStatus.textContent = "Like: " + error.message;
       }
     }
 
-    // =====================================
     // SHORTS: COMMENTS
-    // =====================================
 
     async function showShortComments(video, panel, list) {
       panel.style.display = "block";
@@ -581,18 +659,23 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       data.forEach(comment => {
         const paragraph = document.createElement("p");
+
         paragraph.textContent =
           (comment.user_id === currentUser?.id ? "You: " : "User: ") +
           (comment.comment || comment.content || "");
+
         list.appendChild(paragraph);
       });
     }
 
     async function addShortComment(video, input, list, panel) {
       try {
-        if (!currentUser) throw new Error("Login kwanza ili kutoa maoni.");
+        if (!currentUser) {
+          throw new Error("Login kwanza ili kutoa maoni.");
+        }
 
         const comment = input.value.trim();
+
         if (!comment) throw new Error("Andika maoni kwanza.");
 
         const { error } = await supabase
@@ -607,18 +690,19 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         input.value = "";
         await showShortComments(video, panel, list);
+
       } catch (error) {
         shortsStatus.textContent = "Comment: " + error.message;
       }
     }
 
-    // =====================================
     // SHORTS: SAVE VIDEO
-    // =====================================
 
     async function saveShort(video, button) {
       try {
-        if (!currentUser) throw new Error("Login kwanza ili kuhifadhi video.");
+        if (!currentUser) {
+          throw new Error("Login kwanza ili kuhifadhi video.");
+        }
 
         const { data: existing, error: findError } = await supabase
           .from("short_saves")
@@ -634,8 +718,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             .from("short_saves")
             .delete()
             .eq("id", existing.id);
+
           if (error) throw error;
           button.textContent = "🔖";
+
         } else {
           const { error } = await supabase
             .from("short_saves")
@@ -643,42 +729,53 @@ document.addEventListener("DOMContentLoaded", async function () {
               video_id: video.id,
               user_id: currentUser.id
             });
+
           if (error) throw error;
           button.textContent = "✅";
         }
+
       } catch (error) {
         shortsStatus.textContent = "Save: " + error.message;
       }
     }
 
-    // =====================================
     // SHORTS: SHARE VIDEO
-    // =====================================
 
     async function shareShort(video) {
-      const shareUrl = SITE_URL + "?short=" + encodeURIComponent(video.id);
+      const shareUrl =
+        SITE_URL + "?short=" + encodeURIComponent(video.id);
+
       const shareData = {
         title: "FAIR MUSIC Shorts",
-        text: shortCaption(video) || "Watch this video on FAIR MUSIC",
+        text: shortCaption(video) ||
+          "Watch this video on FAIR MUSIC",
         url: shareUrl
       };
 
       try {
         if (navigator.share) {
           await navigator.share(shareData);
+
         } else if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(shareUrl);
-          shortsStatus.textContent = "Link imenakiliwa. Unaweza kuituma kwa rafiki.";
+          shortsStatus.textContent =
+            "Link imenakiliwa. Unaweza kuituma kwa rafiki.";
+
         } else {
           window.prompt("Copy this video link:", shareUrl);
         }
 
         if (currentUser) {
-          await supabase.from("short_shares").insert({
-            video_id: video.id,
-            user_id: currentUser.id
-          });
+          const { error } = await supabase
+            .from("short_shares")
+            .insert({
+              video_id: video.id,
+              user_id: currentUser.id
+            });
+
+          if (error) console.error("Share record error:", error);
         }
+
       } catch (error) {
         if (error.name !== "AbortError") {
           shortsStatus.textContent = "Share: " + error.message;
@@ -686,17 +783,23 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     }
 
-    // =====================================
     // SHORTS: FOLLOW USER
-    // =====================================
 
     async function toggleFollow(video, button) {
       try {
-        if (!currentUser) throw new Error("Login kwanza ili kumfuata mtumiaji.");
+        if (!currentUser) {
+          throw new Error("Login kwanza ili kumfuata mtumiaji.");
+        }
 
         const ownerId = shortOwnerId(video);
-        if (!ownerId) throw new Error("Mmiliki wa video hajapatikana.");
-        if (ownerId === currentUser.id) throw new Error("Huwezi kujifuata mwenyewe.");
+
+        if (!ownerId) {
+          throw new Error("Mmiliki wa video hajapatikana.");
+        }
+
+        if (ownerId === currentUser.id) {
+          throw new Error("Huwezi kujifuata mwenyewe.");
+        }
 
         if (followedUsers.has(ownerId)) {
           const { error } = await supabase
@@ -706,8 +809,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             .eq("following_id", ownerId);
 
           if (error) throw error;
+
           followedUsers.delete(ownerId);
           button.textContent = "+ Follow";
+
         } else {
           const { error } = await supabase
             .from("user_follows")
@@ -717,54 +822,67 @@ document.addEventListener("DOMContentLoaded", async function () {
             });
 
           if (error) throw error;
+
           followedUsers.add(ownerId);
           button.textContent = "Following";
         }
+
       } catch (error) {
         shortsStatus.textContent = "Follow: " + error.message;
       }
     }
 
-    // =====================================
-    // SHORTS: SEARCH AND TABS
-    // =====================================
+    // SHORTS: NAVIGATION AND SEARCH
 
     function createShortNavigation() {
       const nav = document.createElement("div");
       nav.className = "fair-camera-controls";
 
-      const forYou = makeShortButton("For You", "All Shorts", () => {
-        activeShortTab = "for-you";
-        renderShortVideos();
-      });
+      const forYou = makeShortButton(
+        "For You",
+        "All Shorts",
+        () => {
+          activeShortTab = "for-you";
+          renderShortVideos();
+        }
+      );
 
-      const following = makeShortButton("Following", "Videos from people you follow", () => {
-        activeShortTab = "following";
-        renderShortVideos();
-      });
+      const following = makeShortButton(
+        "Following",
+        "Videos from people you follow",
+        () => {
+          activeShortTab = "following";
+          renderShortVideos();
+        }
+      );
 
       const search = document.createElement("input");
       search.placeholder = "Search Shorts...";
       search.value = shortSearchText;
+      search.className = "fair-short-search";
+
       search.addEventListener("input", () => {
         shortSearchText = search.value.toLowerCase();
         renderShortVideos();
-        const newSearch = shortsList.querySelector(".fair-short-search");
+
+        const newSearch =
+          shortsList.querySelector(".fair-short-search");
+
         if (newSearch) {
           newSearch.focus();
-          newSearch.setSelectionRange(newSearch.value.length, newSearch.value.length);
+          newSearch.setSelectionRange(
+            newSearch.value.length,
+            newSearch.value.length
+          );
         }
       });
-      search.className = "fair-short-search";
 
       nav.append(forYou, following);
       shortsList.appendChild(nav);
       shortsList.appendChild(search);
     }
 
-    // =====================================
     // SHORTS: DISPLAY FEED
-    // =====================================
 
     function renderShortVideos() {
       if (!shortsList) return;
@@ -775,7 +893,9 @@ document.addEventListener("DOMContentLoaded", async function () {
       let videos = [...allShortVideos];
 
       if (activeShortTab === "following") {
-        videos = videos.filter(video => followedUsers.has(shortOwnerId(video)));
+        videos = videos.filter(video =>
+          followedUsers.has(shortOwnerId(video))
+        );
       }
 
       if (shortSearchText) {
@@ -788,9 +908,12 @@ document.addEventListener("DOMContentLoaded", async function () {
       if (!videos.length) {
         const empty = document.createElement("p");
         empty.className = "fair-empty";
-        empty.textContent = activeShortTab === "following"
-          ? "Bado hakuna video za watu unaowafuata."
-          : "Hakuna Shorts zilizopatikana.";
+
+        empty.textContent =
+          activeShortTab === "following"
+            ? "Bado hakuna video za watu unaowafuata."
+            : "Hakuna Shorts zilizopatikana.";
+
         shortsList.appendChild(empty);
         return;
       }
@@ -819,10 +942,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         creator.style.alignSelf = "center";
 
         const followButton = makeShortButton(
-          followedUsers.has(shortOwnerId(video)) ? "Following" : "+ Follow",
+          followedUsers.has(shortOwnerId(video))
+            ? "Following"
+            : "+ Follow",
           "Follow creator",
           () => toggleFollow(video, followButton)
         );
+
         followButton.className = "fair-short-follow";
 
         topbar.append(creator, followButton);
@@ -837,46 +963,76 @@ document.addEventListener("DOMContentLoaded", async function () {
         const likeCount = document.createElement("span");
         likeCount.textContent = "0";
 
-        const likeButton = makeShortButton("♡", "Like", () =>
-          toggleShortLike(video, likeButton, likeCount)
-        );
-
-        const commentButton = makeShortButton("💬", "Comments", () => {
-          commentsPanel.style.display =
-            commentsPanel.style.display === "block" ? "none" : "block";
-          if (commentsPanel.style.display === "block") {
-            showShortComments(video, commentsPanel, commentList);
-          }
-        });
-
-        const shareButton = makeShortButton("↗", "Share", () => shareShort(video));
-        const saveButton = makeShortButton("🔖", "Save video", () => saveShort(video, saveButton));
-
-        actions.append(
-          likeButton, likeCount,
-          commentButton,
-          shareButton,
-          saveButton
+        const likeButton = makeShortButton(
+          "♡",
+          "Like",
+          () => toggleShortLike(video, likeButton, likeCount)
         );
 
         const commentsPanel = document.createElement("div");
         commentsPanel.className = "fair-short-comments";
 
+        const commentList = document.createElement("div");
+        commentList.className = "fair-comment-list";
+
+        const commentButton = makeShortButton(
+          "💬",
+          "Comments",
+          () => {
+            commentsPanel.style.display =
+              commentsPanel.style.display === "block"
+                ? "none"
+                : "block";
+
+            if (commentsPanel.style.display === "block") {
+              showShortComments(video, commentsPanel, commentList);
+            }
+          }
+        );
+
+        const shareButton = makeShortButton(
+          "↗",
+          "Share",
+          () => shareShort(video)
+        );
+
+        const saveButton = makeShortButton(
+          "🔖",
+          "Save video",
+          () => saveShort(video, saveButton)
+        );
+
+        actions.append(
+          likeButton,
+          likeCount,
+          commentButton,
+          shareButton,
+          saveButton
+        );
+
         const commentsTitle = document.createElement("h3");
         commentsTitle.textContent = "Comments";
 
-        const closeComments = makeShortButton("Close", "Close comments", () => {
-          commentsPanel.style.display = "none";
-        });
-
-        const commentList = document.createElement("div");
-        commentList.className = "fair-comment-list";
+        const closeComments = makeShortButton(
+          "Close",
+          "Close comments",
+          () => {
+            commentsPanel.style.display = "none";
+          }
+        );
 
         const commentInput = document.createElement("input");
         commentInput.placeholder = "Write a comment...";
 
-        const sendComment = makeShortButton("Send", "Post comment", () =>
-          addShortComment(video, commentInput, commentList, commentsPanel)
+        const sendComment = makeShortButton(
+          "Send",
+          "Post comment",
+          () => addShortComment(
+            video,
+            commentInput,
+            commentList,
+            commentsPanel
+          )
         );
 
         commentsPanel.append(
@@ -887,9 +1043,18 @@ document.addEventListener("DOMContentLoaded", async function () {
           sendComment
         );
 
-        stage.append(media, topbar, caption, actions, commentsPanel);
+        stage.append(
+          media,
+          topbar,
+          caption,
+          actions,
+          commentsPanel
+        );
+
         card.appendChild(stage);
         shortsList.appendChild(card);
+
+        // LIKE COUNT
 
         supabase.from("short_likes")
           .select("*", { count: "exact", head: true })
@@ -897,6 +1062,8 @@ document.addEventListener("DOMContentLoaded", async function () {
           .then(({ count, error }) => {
             if (!error) likeCount.textContent = count || 0;
           });
+
+        // CHECK USER LIKE
 
         if (currentUser) {
           supabase.from("short_likes")
@@ -913,38 +1080,10 @@ document.addEventListener("DOMContentLoaded", async function () {
           followButton.style.display = "none";
         }
       });
-    }        video.controls = true;
-        video.playsInline = true;
-
-        card.append(caption, video);
-        storyList.appendChild(card);
-      });
     }
 
-    storyUpload.addEventListener("click", async () => {
-      try {
-        const file = storyFile.files[0];
-        if (!file) throw new Error("Chagua video ya Story kwanza.");
-
-        storyUpload.disabled = true;
-        storyStatus.textContent = "Story inapakiwa...";
-
-        await uploadFairVideo(file, "story", storyCaption.value.trim());
-
-        storyStatus.textContent = "Story imewekwa kwa saa 24!";
-        storyFile.value = "";
-        storyCaption.value = "";
-
-        await loadFairStories();
-      } catch (error) {
-        storyStatus.textContent = "Story error: " + error.message;
-      } finally {
-        storyUpload.disabled = false;
-      }
-    });
-
     // =====================================
-    // TIKTOK STYLE CAMERA
+    // FAIR MUSIC CAMERA
     // =====================================
 
     const cameraSection = document.createElement("section");
@@ -955,6 +1094,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       <p>Rekodi video au piga picha moja kwa moja.</p>
 
       <div class="fair-camera">
+
         <div class="fair-camera-controls">
           <button id="fairStartCamera">Open Camera</button>
           <button id="fairSwitchCamera">🔄 Switch</button>
@@ -967,6 +1107,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         </div>
 
         <h3>🎨 Filters</h3>
+
         <div class="fair-camera-controls">
           <button data-filter="none" class="fair-filter">Normal</button>
           <button data-filter="warm" class="fair-filter">Warm</button>
@@ -977,6 +1118,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         </div>
 
         <h3>⏱️ Recording time</h3>
+
         <div class="fair-camera-controls">
           <button class="fair-mode-button fair-mode-active" data-seconds="15">15 Sec</button>
           <button class="fair-mode-button" data-seconds="60">60 Sec</button>
@@ -988,12 +1130,12 @@ document.addEventListener("DOMContentLoaded", async function () {
           <button id="fairPhotoMode">📷 Photo</button>
         </div>
 
-        <button id="fairRecordButton" class="fair-record-button">
+        <button id="fairRecordButton">
           HOLD TO RECORD
         </button>
 
         <div class="fair-camera-controls">
-          <button id="fairTakePhoto">📸 Take Photo</button>
+          <button id="fairTakePhoto" style="display:none">📸 Take Photo</button>
           <button id="fairStopCamera">Close Camera</button>
         </div>
 
@@ -1001,19 +1143,24 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         <div id="fairPhotoEditor" style="display:none">
           <h3>🖼️ Photo Editor</h3>
-          <img id="fairPhotoPreview" style="width:100%;max-height:400px;object-fit:contain">
+
+          <img id="fairPhotoPreview"
+            style="width:100%;max-height:400px;object-fit:contain">
+
           <div class="fair-camera-controls">
             <button id="fairPhotoWarm">Warm</button>
             <button id="fairPhotoBright">Bright</button>
             <button id="fairPhotoDark">Dark</button>
             <button id="fairPhotoNormal">Normal</button>
           </div>
+
           <button id="fairDownloadPhoto">Download Photo</button>
         </div>
 
         <p id="fairCameraStatus" class="fair-status">
           Fungua kamera kuanza.
         </p>
+
       </div>
     `;
 
@@ -1039,6 +1186,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     let torchEnabled = false;
     let photoObjectUrl = null;
     let photoFilter = "none";
+    let recordingCanvasStream = null;
+    let recordingAnimation = null;
 
     const filterStyles = {
       none: "none",
@@ -1050,17 +1199,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     };
 
     function applyCameraFilter() {
-      cameraPreview.style.filter = filterStyles[selectedFilter] || "none";
+      cameraPreview.style.filter =
+        filterStyles[selectedFilter] || "none";
     }
 
-    // =====================================
     // OPEN CAMERA
-    // =====================================
 
     async function openFairCamera() {
       try {
         if (!navigator.mediaDevices?.getUserMedia) {
-          throw new Error("Kamera haiwezi kufunguliwa hapa. Tumia HTTPS browser.");
+          throw new Error(
+            "Kamera haiwezi kufunguliwa hapa. Tumia HTTPS browser."
+          );
         }
 
         if (cameraStream) {
@@ -1089,30 +1239,33 @@ document.addEventListener("DOMContentLoaded", async function () {
             : "Back camera is ready.";
 
         applyCameraFilter();
+
       } catch (error) {
         cameraStatus.textContent = "Camera error: " + error.message;
       }
     }
 
-    $("fairStartCamera").addEventListener("click", openFairCamera);
+    $("fairStartCamera").addEventListener(
+      "click",
+      openFairCamera
+    );
 
-    // =====================================
-    // SWITCH FRONT / BACK CAMERA
-    // =====================================
+    // SWITCH CAMERA
 
     $("fairSwitchCamera").addEventListener("click", async () => {
       if (recordingStarted) {
-        cameraStatus.textContent = "Maliza kurekodi kabla ya kubadilisha kamera.";
+        cameraStatus.textContent =
+          "Maliza kurekodi kabla ya kubadilisha kamera.";
         return;
       }
 
-      cameraFacing = cameraFacing === "user" ? "environment" : "user";
+      cameraFacing =
+        cameraFacing === "user" ? "environment" : "user";
+
       await openFairCamera();
     });
 
-    // =====================================
-    // FLASH / TORCH
-    // =====================================
+    // FLASH
 
     $("fairFlash").addEventListener("click", async () => {
       if (!cameraStream) {
@@ -1123,11 +1276,13 @@ document.addEventListener("DOMContentLoaded", async function () {
       const videoTrack = cameraStream.getVideoTracks()[0];
       if (!videoTrack) return;
 
-      const capabilities = videoTrack.getCapabilities?.() || {};
+      const capabilities =
+        videoTrack.getCapabilities?.() || {};
 
       if (capabilities.torch) {
         try {
           torchEnabled = !torchEnabled;
+
           await videoTrack.applyConstraints({
             advanced: [{ torch: torchEnabled }]
           });
@@ -1135,22 +1290,28 @@ document.addEventListener("DOMContentLoaded", async function () {
           cameraStatus.textContent = torchEnabled
             ? "Flash imewashwa."
             : "Flash imezimwa.";
+
         } catch (error) {
-          cameraStatus.textContent = "Flash haijaungwa mkono na kifaa hiki.";
+          cameraStatus.textContent =
+            "Flash haijaungwa mkono na kifaa hiki.";
         }
+
       } else if (cameraFacing === "user") {
         frontLight.style.display =
-          frontLight.style.display === "block" ? "none" : "block";
+          frontLight.style.display === "block"
+            ? "none"
+            : "block";
 
-        cameraStatus.textContent = "Front screen light imebadilishwa.";
+        cameraStatus.textContent =
+          "Front screen light imebadilishwa.";
+
       } else {
-        cameraStatus.textContent = "Flash ya simu hii haijaungwa mkono na browser.";
+        cameraStatus.textContent =
+          "Flash ya simu hii haijaungwa mkono na browser.";
       }
     });
 
-    // =====================================
-    // SELECT FILTER
-    // =====================================
+    // FILTERS
 
     document.querySelectorAll(".fair-filter").forEach(button => {
       button.addEventListener("click", () => {
@@ -1165,9 +1326,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       });
     });
 
-    // =====================================
-    // SELECT RECORDING LENGTH
-    // =====================================
+    // RECORDING TIME
 
     document.querySelectorAll(".fair-mode-button").forEach(button => {
       button.addEventListener("click", () => {
@@ -1184,41 +1343,56 @@ document.addEventListener("DOMContentLoaded", async function () {
       });
     });
 
-    // =====================================
-    // VIDEO / PHOTO MODE
-    // =====================================
+    // VIDEO MODE
 
     $("fairVideoMode").addEventListener("click", () => {
       cameraMode = "video";
+
       $("fairVideoMode").classList.add("fair-mode-active");
       $("fairPhotoMode").classList.remove("fair-mode-active");
+
       recordButton.style.display = "block";
       $("fairTakePhoto").style.display = "none";
+
       cameraStatus.textContent = "Video mode selected.";
     });
 
+    // PHOTO MODE
+
     $("fairPhotoMode").addEventListener("click", () => {
       cameraMode = "photo";
+
       $("fairPhotoMode").classList.add("fair-mode-active");
       $("fairVideoMode").classList.remove("fair-mode-active");
+
       recordButton.style.display = "none";
       $("fairTakePhoto").style.display = "block";
+
       cameraStatus.textContent = "Photo mode selected.";
     });
 
-    // =====================================
-    // FILTERED VIDEO RECORDING
-    // =====================================
+    // START RECORDING
 
     async function startFairRecording() {
       if (recordingStarted) return;
 
       try {
-        if (!cameraStream) await openFairCamera();
-        if (!cameraStream) throw new Error("Kamera haijafunguka.");
+        if (!cameraStream) {
+          await openFairCamera();
+        }
+
+        if (!cameraStream) {
+          throw new Error("Kamera haijafunguka.");
+        }
 
         if (!window.MediaRecorder) {
-          throw new Error("Browser hii haiungi mkono video recording.");
+          throw new Error(
+            "Browser hii haiungi mkono video recording."
+          );
+        }
+
+        if (!cameraPreview.videoWidth) {
+          throw new Error("Subiri kamera ianze vizuri kwanza.");
         }
 
         recordingStarted = true;
@@ -1233,22 +1407,24 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const ctx = recordingCanvas.getContext("2d");
 
-        let drawFrame;
-
         function drawCameraFrame() {
           if (!recordingStarted) return;
 
           ctx.filter = filterStyles[selectedFilter] || "none";
           ctx.drawImage(cameraPreview, 0, 0, width, height);
-          drawFrame = requestAnimationFrame(drawCameraFrame);
+
+          recordingAnimation =
+            requestAnimationFrame(drawCameraFrame);
         }
 
         drawCameraFrame();
 
-        const canvasStream = recordingCanvas.captureStream(30);
+        recordingCanvasStream =
+          recordingCanvas.captureStream(30);
 
-        const audioTracks = cameraStream.getAudioTracks();
-        audioTracks.forEach(track => canvasStream.addTrack(track));
+        cameraStream.getAudioTracks().forEach(track => {
+          recordingCanvasStream.addTrack(track);
+        });
 
         const mimeTypes = [
           "video/webm;codecs=vp9,opus",
@@ -1261,7 +1437,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
         mediaRecorder = new MediaRecorder(
-          canvasStream,
+          recordingCanvasStream,
           supportedType ? { mimeType: supportedType } : undefined
         );
 
@@ -1271,10 +1447,21 @@ document.addEventListener("DOMContentLoaded", async function () {
           }
         };
 
-        mediaRecorder.onstop = async () => {
-          cancelAnimationFrame(drawFrame);
+        mediaRecorder.onerror = event => {
+          cameraStatus.textContent =
+            "Recording error: " +
+            (event.error?.message || "Unknown error.");
+        };
 
-          canvasStream.getVideoTracks().forEach(track => track.stop());
+        mediaRecorder.onstop = async () => {
+          cancelAnimationFrame(recordingAnimation);
+
+          if (recordingCanvasStream) {
+            recordingCanvasStream.getTracks().forEach(track =>
+              track.stop()
+            );
+            recordingCanvasStream = null;
+          }
 
           const blob = new Blob(recordedChunks, {
             type: mediaRecorder.mimeType || "video/webm"
@@ -1296,20 +1483,31 @@ document.addEventListener("DOMContentLoaded", async function () {
           );
 
           try {
-            cameraStatus.textContent = "Video yako inapakiwa...";
-            await uploadFairVideo(file, "short", "Recorded on FAIR MUSIC");
+            cameraStatus.textContent =
+              "Video yako inapakiwa...";
 
-            cameraStatus.textContent = "Video imepakiwa kwenye FAIR MUSIC Shorts!";
+            await uploadFairVideo(
+              file,
+              "short",
+              "Recorded on FAIR MUSIC"
+            );
+
+            cameraStatus.textContent =
+              "Video imepakiwa kwenye FAIR MUSIC Shorts!";
+
             await loadShortVideos();
+
           } catch (error) {
-            cameraStatus.textContent = "Upload error: " + error.message;
+            cameraStatus.textContent =
+              "Upload error: " + error.message;
           }
         };
 
         mediaRecorder.start(1000);
 
         recordButton.classList.add("fair-recording");
-        recordButton.textContent = "🔴 RECORDING... RELEASE TO STOP";
+        recordButton.textContent =
+          "🔴 RECORDING... RELEASE TO STOP";
 
         cameraStatus.textContent = "Unaendelea kurekodi...";
 
@@ -1319,9 +1517,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       } catch (error) {
         recordingStarted = false;
-        cameraStatus.textContent = "Recording error: " + error.message;
+        cameraStatus.textContent =
+          "Recording error: " + error.message;
       }
     }
+
+    // STOP RECORDING
 
     function stopFairRecording() {
       if (recordingTimer) {
@@ -1334,19 +1535,19 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     }
 
+    // HOLD TO RECORD
+
     recordButton.addEventListener("pointerdown", event => {
       if (cameraMode !== "video") return;
+
       event.preventDefault();
       startFairRecording();
     });
 
     recordButton.addEventListener("pointerup", stopFairRecording);
     recordButton.addEventListener("pointercancel", stopFairRecording);
-    recordButton.addEventListener("pointerleave", stopFairRecording);
 
-    // =====================================
     // TAKE PHOTO
-    // =====================================
 
     $("fairTakePhoto").addEventListener("click", () => {
       try {
@@ -1358,7 +1559,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         photoCanvas.height = cameraPreview.videoHeight;
 
         const ctx = photoCanvas.getContext("2d");
+
         ctx.filter = filterStyles[selectedFilter] || "none";
+
         ctx.drawImage(
           cameraPreview,
           0,
@@ -1373,14 +1576,19 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
           }
 
-          if (photoObjectUrl) URL.revokeObjectURL(photoObjectUrl);
+          if (photoObjectUrl) {
+            URL.revokeObjectURL(photoObjectUrl);
+          }
 
           photoObjectUrl = URL.createObjectURL(blob);
           photoPreview.src = photoObjectUrl;
           photoFilter = selectedFilter;
+
           photoEditor.style.display = "block";
 
-          cameraStatus.textContent = "Picha imepigwa. Unaweza kuihariri.";
+          cameraStatus.textContent =
+            "Picha imepigwa. Unaweza kuihariri.";
+
         }, "image/jpeg", 0.92);
 
       } catch (error) {
@@ -1388,19 +1596,35 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     });
 
-    // =====================================
-    // PHOTO EDITOR FILTERS
-    // =====================================
+    // PHOTO EDITOR
 
     function applyPhotoFilter(filter) {
       photoFilter = filter;
-      photoPreview.style.filter = filterStyles[filter] || "none";
+      photoPreview.style.filter =
+        filterStyles[filter] || "none";
     }
 
-    $("fairPhotoWarm").addEventListener("click", () => applyPhotoFilter("warm"));
-    $("fairPhotoBright").addEventListener("click", () => applyPhotoFilter("bright"));
-    $("fairPhotoDark").addEventListener("click", () => applyPhotoFilter("dark"));
-    $("fairPhotoNormal").addEventListener("click", () => applyPhotoFilter("none"));
+    $("fairPhotoWarm").addEventListener(
+      "click",
+      () => applyPhotoFilter("warm")
+    );
+
+    $("fairPhotoBright").addEventListener(
+      "click",
+      () => applyPhotoFilter("bright")
+    );
+
+    $("fairPhotoDark").addEventListener(
+      "click",
+      () => applyPhotoFilter("dark")
+    );
+
+    $("fairPhotoNormal").addEventListener(
+      "click",
+      () => applyPhotoFilter("none")
+    );
+
+    // DOWNLOAD PHOTO
 
     $("fairDownloadPhoto").addEventListener("click", () => {
       if (!photoObjectUrl) return;
@@ -1410,6 +1634,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       image.height = photoCanvas.height;
 
       const ctx = image.getContext("2d");
+
       ctx.filter = filterStyles[photoFilter] || "none";
       ctx.drawImage(photoCanvas, 0, 0);
 
@@ -1418,17 +1643,19 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
+
         link.href = url;
-        link.download = "FAIR-MUSIC-PHOTO-" + Date.now() + ".jpg";
+        link.download =
+          "FAIR-MUSIC-PHOTO-" + Date.now() + ".jpg";
+
         link.click();
 
         setTimeout(() => URL.revokeObjectURL(url), 3000);
+
       }, "image/jpeg", 0.92);
     });
 
-    // =====================================
     // CLOSE CAMERA
-    // =====================================
 
     $("fairStopCamera").addEventListener("click", () => {
       if (recordingStarted) {
@@ -1444,16 +1671,18 @@ document.addEventListener("DOMContentLoaded", async function () {
       frontLight.style.display = "none";
       torchEnabled = false;
 
+      if (photoObjectUrl) {
+        URL.revokeObjectURL(photoObjectUrl);
+        photoObjectUrl = null;
+      }
+
       cameraStatus.textContent = "Camera closed.";
     });
 
-    // =====================================
     // INITIAL LOAD
-    // =====================================
 
     await loadSongs();
     await loadShortVideos();
-    await loadFairStories();
 
     console.log("FAIR MUSIC app initialized successfully.");
 
@@ -1461,8 +1690,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     const statusElement = document.getElementById("musicStatus");
     const authStatusElement = document.getElementById("authStatus");
 
-    if (statusElement) statusElement.textContent = error.message;
-    if (authStatusElement) authStatusElement.textContent = error.message;
+    if (statusElement) {
+      statusElement.textContent = error.message;
+    }
+
+    if (authStatusElement) {
+      authStatusElement.textContent = error.message;
+    }
 
     console.error("FAIR MUSIC error:", error);
   }
